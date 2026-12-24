@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ӘЛЕУМЕТТАНУ — QUIZ</title>
+<meta name="description" content="Әлеуметтану пәні бойынша 177 сұрақтан тұратын интерактивті тест">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232457d6'/%3E%3Cpath d='M9 16.5l5 5 9.5-11' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f7; --card:#fff; --ink:#1b1f27; --muted:#5d6675; --line:#dde1e8;
+  --accent:#2457d6; --accent-ink:#fff; --accent-soft:#e6edfd;
+  --ok:#157a3d; --ok-soft:#e2f5e9; --bad:#b3261e; --bad-soft:#fbe7e5; --on-mark:#fff;
+  --shadow:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101319; --card:#1a1f29; --ink:#e8ebf1; --muted:#9aa4b5; --line:#2c3441;
+    --accent:#7aa2ff; --accent-ink:#0b1020; --accent-soft:#222c45;
+    --ok:#6fd99a; --ok-soft:#173226; --bad:#ff8d86; --bad-soft:#3a1d1b; --on-mark:#0b1020;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;
+  font:17px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;
+  padding:16px max(16px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1{font-size:26px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:19px;margin:22px 0 10px}
+p{margin:0}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top .side{display:flex;gap:8px;align-items:center;margin-left:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:block;width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);box-shadow:var(--shadow);cursor:pointer;text-align:center}
+.btn:active{transform:scale(.99)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600;font-size:18px}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn.small{width:auto;min-height:40px;padding:8px 14px;border-radius:10px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:default}
+.gap{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid .btn{font-weight:600}
+.grid .btn span{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.switch{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-top:18px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer}
+.switch + .switch{margin-top:10px}
+.switch input{flex:none;width:22px;height:22px;accent-color:var(--accent)}
+.switch small{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.lang{display:inline-flex;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.lang button{border:0;background:transparent;min-height:40px;padding:8px 12px;font-size:15px;cursor:pointer}
+.lang button:focus-visible{outline-offset:-3px}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.bar{height:8px;margin:10px 0 18px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.card{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qtext{font-size:19px;line-height:1.5;overflow-wrap:anywhere}
+.qtext:focus{outline:none}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:54px;padding:12px 14px;border-radius:14px;
+  border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:left;overflow-wrap:anywhere;transition:background-color .15s,border-color .15s}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;
+  background:var(--accent-soft);color:var(--accent)}
+.opt .t{flex:1;min-width:0;padding-top:1px}
+.opt .m{flex:none;width:22px;text-align:center;font-weight:700;font-size:18px}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ok .k{background:var(--ok);color:var(--on-mark)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);color:var(--on-mark)}
+.opt[disabled]{cursor:default;color:inherit}
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.dock .in{max-width:720px;margin:0 auto;display:flex;gap:10px}
+.dock .btn{flex:1}
+.score{font-size:56px;font-weight:800;line-height:1;margin:6px 0}
+.pct{font-size:20px;color:var(--muted)}
+.rev .card{margin-top:12px}
+.lbl{font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin-top:12px}
+.lbl.b{color:var(--bad)} .lbl.g{color:var(--ok)}
+.ans{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<div class="dock hidden" id="dock"><div class="in" id="dockin"></div></div>
+<noscript><p class="wrap">Тест жұмыс істеуі үшін браузерде JavaScript қосулы болуы керек.</p></noscript>
+
+<script>
+// Сұрақтар DOCX құжатынан өзгеріссіз алынған. isCorrect: true — құжаттағы бірінші <variant>.
+const QUESTIONS = [
+{"id": 1, "text": "Әлеуметтану ғылыми пән ретінде пайда болған уақытын атаңыз:", "options": [{"id": "1-1", "text": "ХIХ ғасырда", "isCorrect": true}, {"id": "1-2", "text": "ХХI ғасырда", "isCorrect": false}, {"id": "1-3", "text": "IХ ғасырда", "isCorrect": false}, {"id": "1-4", "text": "ХVII ғасырда", "isCorrect": false}, {"id": "1-5", "text": "ХVI ғасырда", "isCorrect": false}]},
+{"id": 2, "text": "О. Конт әлеуметтік теорияны бөлген екі топты атаңыз:", "options": [{"id": "2-1", "text": "Әлеуметтік статика, әлеуметтік динамика", "isCorrect": true}, {"id": "2-2", "text": "Әлеуметтік теория, әлеуметтік тәжірибе", "isCorrect": false}, {"id": "2-3", "text": "Эмпирикалық әлеуметтану, теориялық әлеуметтану", "isCorrect": false}, {"id": "2-4", "text": "Конструктивтік әлеуметтану, теоретикалық әлеуметтану", "isCorrect": false}, {"id": "2-5", "text": "Жалпы әлеуметтану және тарихи әлеуметтану", "isCorrect": false}]},
+{"id": 3, "text": "Ғылыми айналымға “Социология” ұғымын алғашқы енгізген ғалымды атаңыз:", "options": [{"id": "3-1", "text": "О. Конт", "isCorrect": true}, {"id": "3-2", "text": "Э. Дюркгейм", "isCorrect": false}, {"id": "3-3", "text": "М. Вебер", "isCorrect": false}, {"id": "3-4", "text": "Т. Парсонс", "isCorrect": false}, {"id": "3-5", "text": "П. Бергер", "isCorrect": false}]},
+{"id": 4, "text": "Позитивизм принципінің мәнін ашыңыз:", "options": [{"id": "4-1", "text": "Теория эмпирикалық дәлелді болуы керек, онсыз ол ғылыми болмайды.", "isCorrect": true}, {"id": "4-2", "text": "Кез келген әлеуметтік құбылыстың теориялық негіздемесі болуы керек", "isCorrect": false}, {"id": "4-3", "text": "Идеальды жобаның реальді мен сәйкес келуі", "isCorrect": false}, {"id": "4-4", "text": "Объектінің қасиеттері мен мінездемелерінің тұрақты байланысы", "isCorrect": false}, {"id": "4-5", "text": "Әр белгілерге байланысты бөлшектердіњ бөлінуін анықтау", "isCorrect": false}]},
+{"id": 5, "text": "Адам өміріндегі санасыздықтың орнын зерттейтін бағытты атаңыз:", "options": [{"id": "5-1", "text": "Психоанализ", "isCorrect": true}, {"id": "5-2", "text": "Герменевтика", "isCorrect": false}, {"id": "5-3", "text": "Структурализм", "isCorrect": false}, {"id": "5-4", "text": "Феноменологиялық социология", "isCorrect": false}, {"id": "5-5", "text": "Құрылымдық функционализм", "isCorrect": false}]},
+{"id": 6, "text": "Формациялық концепцияның авторын атаңыз:", "options": [{"id": "6-1", "text": "К.Маркс", "isCorrect": true}, {"id": "6-2", "text": "Т.Парсонс", "isCorrect": false}, {"id": "6-3", "text": "М.Вебер", "isCorrect": false}, {"id": "6-4", "text": "Г.Спенсер", "isCorrect": false}, {"id": "6-5", "text": "П.Сорокин", "isCorrect": false}]},
+{"id": 7, "text": "Халықтық саны, құрамы, орналасуы, өзгеруі туралы ғылымды көрсетіңіз:", "options": [{"id": "7-1", "text": "Демография", "isCorrect": true}, {"id": "7-2", "text": "Әлеуметтік антропология", "isCorrect": false}, {"id": "7-3", "text": "Политология", "isCorrect": false}, {"id": "7-4", "text": "Археология", "isCorrect": false}, {"id": "7-5", "text": "Әлеуметтік психология", "isCorrect": false}]},
+{"id": 8, "text": "Әлеуметтану ғылым ретінде пайда болған жерді көрсетіңіз:", "options": [{"id": "8-1", "text": "Еуропа", "isCorrect": true}, {"id": "8-2", "text": "Ресей", "isCorrect": false}, {"id": "8-3", "text": "Қытай", "isCorrect": false}, {"id": "8-4", "text": "Азия", "isCorrect": false}, {"id": "8-5", "text": "Америка", "isCorrect": false}]},
+{"id": 9, "text": "М. Вебердің ғылыми айналымға енгізген түсінігін атаңыз:", "options": [{"id": "9-1", "text": "Идеалды тип", "isCorrect": true}, {"id": "9-2", "text": "Аномия", "isCorrect": false}, {"id": "9-3", "text": "Мобильділік", "isCorrect": false}, {"id": "9-4", "text": "Габитус", "isCorrect": false}, {"id": "9-5", "text": "Әлеуметтік динамика", "isCorrect": false}]},
+{"id": 10, "text": "Әлеуметтануда құрылымды-функционалдық бағыттың өкілін көрсетіңіз:", "options": [{"id": "10-1", "text": "Г. Мертон", "isCorrect": true}, {"id": "10-2", "text": "П. Бергер", "isCorrect": false}, {"id": "10-3", "text": "Д. Мид", "isCorrect": false}, {"id": "10-4", "text": "Б. Скиннер", "isCorrect": false}, {"id": "10-5", "text": "Н. Луман", "isCorrect": false}]},
+{"id": 11, "text": "Психоанализ концепциясының негізін салушы ғалымды атаңыз:", "options": [{"id": "11-1", "text": "З. Фрейд", "isCorrect": true}, {"id": "11-2", "text": "Э. Фромм", "isCorrect": false}, {"id": "11-3", "text": "К. Юнг", "isCorrect": false}, {"id": "11-4", "text": "Адлер", "isCorrect": false}, {"id": "11-5", "text": "К. Хорни", "isCorrect": false}]},
+{"id": 12, "text": "Жалпы мәдени құндылықтар мен нормаларға қайшы келмейтін мәдениеттің бір бөлігін көрсетіңіз:", "options": [{"id": "12-1", "text": "Субмәдениет", "isCorrect": true}, {"id": "12-2", "text": "Контрмәдениет", "isCorrect": false}, {"id": "12-3", "text": "Этникалық мәдениет", "isCorrect": false}, {"id": "12-4", "text": "Басымдылық мәдениет", "isCorrect": false}, {"id": "12-5", "text": "Маргиналдар", "isCorrect": false}]},
+{"id": 13, "text": "Э. Дюркгейм көрсеткен әлеуметтік ынтымақтастықтың түрлерін атаңыз:", "options": [{"id": "13-1", "text": "Механикалық, органикалық", "isCorrect": true}, {"id": "13-2", "text": "Органикалық, органикалық емес", "isCorrect": false}, {"id": "13-3", "text": "Механикалық, органикалық емес", "isCorrect": false}, {"id": "13-4", "text": "Механикалық, социалды", "isCorrect": false}, {"id": "13-5", "text": "Социалды, социалды емес", "isCorrect": false}]},
+{"id": 14, "text": "Урбанизация ұғымын ашыңыз:", "options": [{"id": "14-1", "text": "Қалалардың өсуі", "isCorrect": true}, {"id": "14-2", "text": "Қалаларға көшуі", "isCorrect": false}, {"id": "14-3", "text": "Постиндустриалдыға көшу", "isCorrect": false}, {"id": "14-4", "text": "Артықшылықтардың болмауы", "isCorrect": false}, {"id": "14-5", "text": "Жұрыс тұрыс", "isCorrect": false}]},
+{"id": 15, "text": "Әлеуметтік статус – терминінің мағынасын ашыңыз:", "options": [{"id": "15-1", "text": "Индивидтің қоғамдағы орны", "isCorrect": true}, {"id": "15-2", "text": "Адамның қоғамдағы орнын ауыстыруы", "isCorrect": false}, {"id": "15-3", "text": "Іс қимылдың белгілі бір үрдісі", "isCorrect": false}, {"id": "15-4", "text": "Адамның мінез-құлқы", "isCorrect": false}, {"id": "15-5", "text": "Референттік топ", "isCorrect": false}]},
+{"id": 16, "text": "Туа біткен аскрептивті статусқа жататын әлеумет бөлшегін атаңыз:", "options": [{"id": "16-1", "text": "Жынысы", "isCorrect": true}, {"id": "16-2", "text": "Лауазымы", "isCorrect": false}, {"id": "16-3", "text": "Отбасы", "isCorrect": false}, {"id": "16-4", "text": "Кәсібі", "isCorrect": false}, {"id": "16-5", "text": "Азаматтығы", "isCorrect": false}]},
+{"id": 17, "text": "Қол жеткізген статус көрсеткішін көрсетіңіз:", "options": [{"id": "17-1", "text": "Лауазымы", "isCorrect": true}, {"id": "17-2", "text": "Кәсібі", "isCorrect": false}, {"id": "17-3", "text": "Нәсілі", "isCorrect": false}, {"id": "17-4", "text": "Жынысы", "isCorrect": false}, {"id": "17-5", "text": "Жасы", "isCorrect": false}]},
+{"id": 18, "text": "“Әлеуметтік факт” ұғымын айналымға енгізген социологты атаңыз:", "options": [{"id": "18-1", "text": "Э. Дюркгейм", "isCorrect": true}, {"id": "18-2", "text": "О. Конт", "isCorrect": false}, {"id": "18-3", "text": "Г. Спенсер", "isCorrect": false}, {"id": "18-4", "text": ". М. Вебер", "isCorrect": false}, {"id": "18-5", "text": "К.Маркс", "isCorrect": false}]},
+{"id": 19, "text": "“Идеалды түр” ұғымының авторын көрсетіңіз:", "options": [{"id": "19-1", "text": "М. Вебер", "isCorrect": true}, {"id": "19-2", "text": "Э. Дюркгейм", "isCorrect": false}, {"id": "19-3", "text": "Г. Зиммель", "isCorrect": false}, {"id": "19-4", "text": "О. Конт", "isCorrect": false}, {"id": "19-5", "text": "К. Маркс", "isCorrect": false}]},
+{"id": 20, "text": "Индивидтердің бір-бірімен қарым қатынасын көрсететін жалпы түсінікті көрсетіңіз:", "options": [{"id": "20-1", "text": "Әлеуметтік интеракция", "isCorrect": true}, {"id": "20-2", "text": "Конфликт жағдай", "isCorrect": false}, {"id": "20-3", "text": "Әлеуметтік дезорганизация", "isCorrect": false}, {"id": "20-4", "text": ". Дискуссия түрі", "isCorrect": false}, {"id": "20-5", "text": "Консенсус жағдайы", "isCorrect": false}]},
+{"id": 21, "text": "М. Вебер бойынша Легитимді биліктің түрлерін атаңыз:", "options": [{"id": "21-1", "text": "Дәстүрлі, харизматикалық, заңды түрде", "isCorrect": true}, {"id": "21-2", "text": "Заңды түрде, рационалды, иррационалды", "isCorrect": false}, {"id": "21-3", "text": "Заңды түрде, дәстурлі, дәстүрлі емес", "isCorrect": false}, {"id": "21-4", "text": "Харизматикалық, дәстүрлі, дәстүрлі емес", "isCorrect": false}, {"id": "21-5", "text": "Аффективті, дәстүрлі, рационалды", "isCorrect": false}]},
+{"id": 22, "text": "Психоаналитикалық бағыттың өкілін көрсетіңіз:", "options": [{"id": "22-1", "text": "Э.Фромм", "isCorrect": true}, {"id": "22-2", "text": "М.Вебер", "isCorrect": false}, {"id": "22-3", "text": "Т.Парсонс", "isCorrect": false}, {"id": "22-4", "text": "Р.Мертон", "isCorrect": false}, {"id": "22-5", "text": "П.Бурдье", "isCorrect": false}]},
+{"id": 23, "text": "Әлеуметтік нормалар мен рөлдерді игеру көрсеткішін атаңыз:", "options": [{"id": "23-1", "text": "Әлеуметтендіру", "isCorrect": true}, {"id": "23-2", "text": "Кәсіби әрекет", "isCorrect": false}, {"id": "23-3", "text": "Ассимиляция", "isCorrect": false}, {"id": "23-4", "text": "Эмоция", "isCorrect": false}, {"id": "23-5", "text": "Хабитуализация", "isCorrect": false}]},
+{"id": 24, "text": "Индивидтің өзінің жыныстық қатысына байланысты түсініктер мен алаңдаушылықтардың мәнін атаңыз:", "options": [{"id": "24-1", "text": "Гендерлік ұқсастық", "isCorrect": true}, {"id": "24-2", "text": "Этникалық ұқсастық", "isCorrect": false}, {"id": "24-3", "text": "Әлеуметтік ұқсастық", "isCorrect": false}, {"id": "24-4", "text": "Кәсіби ұқсастық", "isCorrect": false}, {"id": "24-5", "text": "Топтык ұқсастық", "isCorrect": false}]},
+{"id": 25, "text": "Әлеуметтену процесі жалғасу жолын көрсетіңіз:", "options": [{"id": "25-1", "text": "Өмір бойы", "isCorrect": true}, {"id": "25-2", "text": "Мамандық алғанға және дейін", "isCorrect": false}, {"id": "25-3", "text": "Отау құрып, балалы болғанға дейін", "isCorrect": false}, {"id": "25-4", "text": "Еңбектен шыққанға дейін", "isCorrect": false}, {"id": "25-5", "text": "Балалық және жастық шақ бойы", "isCorrect": false}]},
+{"id": 26, "text": "Өмірдің әр кезеңінде жаңа рөлдерді, құндылықтарды, білімді игеру процесін атаңыз:", "options": [{"id": "26-1", "text": "Әлеуметтену", "isCorrect": true}, {"id": "26-2", "text": "Рационализация", "isCorrect": false}, {"id": "26-3", "text": "Ресоциализация", "isCorrect": false}, {"id": "26-4", "text": "Секуляризация", "isCorrect": false}, {"id": "26-5", "text": "Экстернализация", "isCorrect": false}]},
+{"id": 27, "text": "Девиацияға өте бейім топты атаңыз:", "options": [{"id": "27-1", "text": "Жастар", "isCorrect": true}, {"id": "27-2", "text": "Әйелдер", "isCorrect": false}, {"id": "27-3", "text": "Зейнеткер", "isCorrect": false}, {"id": "27-4", "text": "Жұмысшылар", "isCorrect": false}, {"id": "27-5", "text": "Полиция", "isCorrect": false}]},
+{"id": 28, "text": "Ауытқушылық мәнін белгілейтін терминді атаңыз:", "options": [{"id": "28-1", "text": "Девиация", "isCorrect": true}, {"id": "28-2", "text": "Депривация", "isCorrect": false}, {"id": "28-3", "text": "Трансформация", "isCorrect": false}, {"id": "28-4", "text": "Аномия", "isCorrect": false}, {"id": "28-5", "text": "Аномалия", "isCorrect": false}]},
+{"id": 29, "text": "Әлеуметтік жүйелерді нормативті әсер ету арқылы өзін реттеу механизмін атаңыз:", "options": [{"id": "29-1", "text": "Әлеуметтік бақылау", "isCorrect": true}, {"id": "29-2", "text": "Әлеуметтік өзара әрекет", "isCorrect": false}, {"id": "29-3", "text": "Әлеуметтік стратификация", "isCorrect": false}, {"id": "29-4", "text": "Әлеуметтік мобилділік", "isCorrect": false}, {"id": "29-5", "text": "Әлеуметтік шиеленіс", "isCorrect": false}]},
+{"id": 30, "text": "Әйелдердің реформистік қозғалысын көрсетіңіз:", "options": [{"id": "30-1", "text": "Феминистік", "isCorrect": true}, {"id": "30-2", "text": "Революция", "isCorrect": false}, {"id": "30-3", "text": "Діни", "isCorrect": false}, {"id": "30-4", "text": "Жастар", "isCorrect": false}, {"id": "30-5", "text": "Соғыс", "isCorrect": false}]},
+{"id": 31, "text": "Қазіргі қоғамдағы әлеуметтік стратификация критерийлерін көрсетіңіз:", "options": [{"id": "31-1", "text": "Билік, бедел, табыс, білім", "isCorrect": true}, {"id": "31-2", "text": "Бедел, табыс, билік", "isCorrect": false}, {"id": "31-3", "text": "Бедел, білік, табыс", "isCorrect": false}, {"id": "31-4", "text": "Бедел, білім, билік", "isCorrect": false}, {"id": "31-5", "text": "Билік, бедел, табыс, статус", "isCorrect": false}]},
+{"id": 32, "text": "“Страта” ұғымын алғаш дүниеге әкелген ғылым саласын атаңыз:", "options": [{"id": "32-1", "text": "Геология", "isCorrect": true}, {"id": "32-2", "text": "Биология", "isCorrect": false}, {"id": "32-3", "text": "География", "isCorrect": false}, {"id": "32-4", "text": "Физика", "isCorrect": false}, {"id": "32-5", "text": "Математика", "isCorrect": false}]},
+{"id": 33, "text": "Касталық стратификация жетілген түрде кездесетін елді атаңыз:", "options": [{"id": "33-1", "text": "Индияда", "isCorrect": true}, {"id": "33-2", "text": "Америкада", "isCorrect": false}, {"id": "33-3", "text": "Египетте", "isCorrect": false}, {"id": "33-4", "text": "Грецияда", "isCorrect": false}, {"id": "33-5", "text": "Англияда", "isCorrect": false}]},
+{"id": 34, "text": "Қазіргі заманғы стратификациялық модель өз бойына қосатын топтарды атаңыз:", "options": [{"id": "34-1", "text": "Жоғарғы, орта, төменгі", "isCorrect": true}, {"id": "34-2", "text": "Буржуа және пролетарий", "isCorrect": false}, {"id": "34-3", "text": "Жоғарғы-төменгі", "isCorrect": false}, {"id": "34-4", "text": "Қайнар және кедейлер", "isCorrect": false}, {"id": "34-5", "text": "Шаруа табы, инттеллигенция", "isCorrect": false}]},
+{"id": 35, "text": "К. Маркс таптарды бөлген түрлерін атаңыз:", "options": [{"id": "35-1", "text": "Жекеменшіктік және өндірушілер", "isCorrect": true}, {"id": "35-2", "text": "Үлкен және кіші", "isCorrect": false}, {"id": "35-3", "text": "Орта және аралық", "isCorrect": false}, {"id": "35-4", "text": "Нақтылы және абстрактылы", "isCorrect": false}, {"id": "35-5", "text": "Негізгі және негізгі емес", "isCorrect": false}]},
+{"id": 36, "text": "“Әлеуметтік мобильділік” терминін ғылымға енгізген ғалымды атаңыз:", "options": [{"id": "36-1", "text": "П. Сорокин", "isCorrect": true}, {"id": "36-2", "text": "М. Вебер", "isCorrect": false}, {"id": "36-3", "text": "Р.Мертон", "isCorrect": false}, {"id": "36-4", "text": "К. Маркс", "isCorrect": false}, {"id": "36-5", "text": "Э. Дюркгейм", "isCorrect": false}]},
+{"id": 37, "text": "Басқа елде тұрақты өмір сүру жолын атаңыз:", "options": [{"id": "37-1", "text": "Эмиграция", "isCorrect": true}, {"id": "37-2", "text": "Иммиграция", "isCorrect": false}, {"id": "37-3", "text": "Миграция", "isCorrect": false}, {"id": "37-4", "text": "Интеграция", "isCorrect": false}, {"id": "37-5", "text": "Диверсификация", "isCorrect": false}]},
+{"id": 38, "text": "Ел ішінде халықтың көшіп-қонуды белгілейтін терминді көрсетіңіз:", "options": [{"id": "38-1", "text": "Миграция", "isCorrect": true}, {"id": "38-2", "text": "Иммиграция", "isCorrect": false}, {"id": "38-3", "text": "Эмиграция", "isCorrect": false}, {"id": "38-4", "text": "Интеграция", "isCorrect": false}, {"id": "38-5", "text": "Диверсификация", "isCorrect": false}]},
+{"id": 39, "text": "Тұрақты қарым-қатынастар мен өлшемдердің жиынтығын атаңыз:", "options": [{"id": "39-1", "text": "Институт", "isCorrect": true}, {"id": "39-2", "text": "Партия", "isCorrect": false}, {"id": "39-3", "text": "Құқық", "isCorrect": false}, {"id": "39-4", "text": "Отбасы", "isCorrect": false}, {"id": "39-5", "text": "Әлеуметтік топ", "isCorrect": false}]},
+{"id": 40, "text": "Әлеуметтік институттардың қоғамдағы негізгі функциясын көрсетіңіз:", "options": [{"id": "40-1", "text": "Индивидтердің қарым-қатынастарын бақылау", "isCorrect": true}, {"id": "40-2", "text": "Кәсіби дайындық", "isCorrect": false}, {"id": "40-3", "text": "Әлеуметтік мәдени тәрбие", "isCorrect": false}, {"id": "40-4", "text": "Жазалау", "isCorrect": false}, {"id": "40-5", "text": "Марапаттау", "isCorrect": false}]},
+{"id": 41, "text": "Социология бұл ғылымнан мәліметтерді тұжырымдау әдісін өзіне ауыстырған ғылым саласын көрсетіңіз:", "options": [{"id": "41-1", "text": "Математика", "isCorrect": true}, {"id": "41-2", "text": "Химия", "isCorrect": false}, {"id": "41-3", "text": "Биология", "isCorrect": false}, {"id": "41-4", "text": "Физика", "isCorrect": false}, {"id": "41-5", "text": "Герменевтика", "isCorrect": false}]},
+{"id": 42, "text": "Әмбебап болып есептелмейтін әдісті көрсетіңіз:", "options": [{"id": "42-1", "text": "Сұрау", "isCorrect": true}, {"id": "42-2", "text": "Социометрия", "isCorrect": false}, {"id": "42-3", "text": "Эксперимент", "isCorrect": false}, {"id": "42-4", "text": "Бақылау", "isCorrect": false}, {"id": "42-5", "text": "Фокус-топ", "isCorrect": false}]},
+{"id": 43, "text": "Социологияның әдісі респондентпен тікелей байланысып, респонденттердің бағасына және пікірлеріне негізделуді көрсетіңіз:", "options": [{"id": "43-1", "text": "Сауалнама", "isCorrect": true}, {"id": "43-2", "text": "Эксперимент", "isCorrect": false}, {"id": "43-3", "text": "Бақылау", "isCorrect": false}, {"id": "43-4", "text": "Социометрия", "isCorrect": false}, {"id": "43-5", "text": "Контент-анализ", "isCorrect": false}]},
+{"id": 44, "text": "Зерттеушінің арнайы жасаған жағдайын қолданатын социологиялық әдісті атаңыз:", "options": [{"id": "44-1", "text": "Эксперимент", "isCorrect": true}, {"id": "44-2", "text": "Сауалнама", "isCorrect": false}, {"id": "44-3", "text": "Бақылау", "isCorrect": false}, {"id": "44-4", "text": "Социометрия", "isCorrect": false}, {"id": "44-5", "text": "Контент-анализ", "isCorrect": false}]},
+{"id": 45, "text": "Болып жатқан жағдайларды тікелей тіркеуге негізделген социологиялық әдісті атаңыз:", "options": [{"id": "45-1", "text": "Бақылау", "isCorrect": true}, {"id": "45-2", "text": "Сауалнама", "isCorrect": false}, {"id": "45-3", "text": "Эксперимент", "isCorrect": false}, {"id": "45-4", "text": "Социометрия", "isCorrect": false}, {"id": "45-5", "text": "Контент-анализ", "isCorrect": false}]},
+{"id": 46, "text": "Анкетада міндетті түрде болуы тиіс бөлігін атаңыз:", "options": [{"id": "46-1", "text": "Құжаттама", "isCorrect": true}, {"id": "46-2", "text": "Білім туралы сұрақ", "isCorrect": false}, {"id": "46-3", "text": "Жас туралы сұрақ", "isCorrect": false}, {"id": "46-4", "text": "Әлеуметтік жағдайы туралы сұрақ", "isCorrect": false}, {"id": "46-5", "text": "Табыс туралы сұрақ", "isCorrect": false}]},
+{"id": 47, "text": "Зертханалық бақылаудың мәнін ашыңыз:", "options": [{"id": "47-1", "text": "Экспериментальдық жағдайда бақылау", "isCorrect": true}, {"id": "47-2", "text": "Табиғи жағдайда бақылау", "isCorrect": false}, {"id": "47-3", "text": "Ғалым-эксперттердің қатысуымен бақылау", "isCorrect": false}, {"id": "47-4", "text": "Жарым-жартылай бақылау", "isCorrect": false}, {"id": "47-5", "text": "Табиғи емес жағдайда бақылау", "isCorrect": false}]},
+{"id": 48, "text": "Сұрауға қатысатын респонденттердің көлемінің мәнін көрсетіңіз:", "options": [{"id": "48-1", "text": "Іріктелген жиынтық", "isCorrect": true}, {"id": "48-2", "text": "Репрезентативті жиынтық", "isCorrect": false}, {"id": "48-3", "text": "Жалпы жиынтық", "isCorrect": false}, {"id": "48-4", "text": "Репрезентативті емес жиынтық", "isCorrect": false}, {"id": "48-5", "text": "Жиынтық", "isCorrect": false}]},
+{"id": 49, "text": "Әлеуметтік құбылысты арнайы ұйымдастырылған бақылауға негізделген типтік құрама сандық сипаттамаларды атаңыз:", "options": [{"id": "49-1", "text": "Статистикалық факт", "isCorrect": true}, {"id": "49-2", "text": "Әлеуметтік факт", "isCorrect": false}, {"id": "49-3", "text": "Талдау әдісі", "isCorrect": false}, {"id": "49-4", "text": "Гипотеза", "isCorrect": false}, {"id": "49-5", "text": "Факт", "isCorrect": false}]},
+{"id": 50, "text": "О. Конттың позитивизм идеясын жақтаған әлеуметтанушыны атаңыз:", "options": [{"id": "50-1", "text": "Э. Дюркгейм", "isCorrect": true}, {"id": "50-2", "text": "О. Конт", "isCorrect": false}, {"id": "50-3", "text": "Г. Спенсер", "isCorrect": false}, {"id": "50-4", "text": "К.Маркс", "isCorrect": false}, {"id": "50-5", "text": "М.Вебер", "isCorrect": false}]},
+{"id": 51, "text": "Сұрауға қатысатын респонденттердің көлемінің мәнін көрсетіңіз:", "options": [{"id": "51-1", "text": "Іріктелген жиынтық", "isCorrect": true}, {"id": "51-2", "text": "Репрезентативті жиынтық", "isCorrect": false}, {"id": "51-3", "text": "Жалпы жиынтық", "isCorrect": false}, {"id": "51-4", "text": "Репрезентативті емес жиынтық", "isCorrect": false}, {"id": "51-5", "text": "Жиынтық", "isCorrect": false}]},
+{"id": 52, "text": "Іріктеудің көлемі неге байланысты екенін көрсетіңіз:", "options": [{"id": "52-1", "text": "Қарастырылатын объектінің біртектігіне және әртүрлілігіне", "isCorrect": true}, {"id": "52-2", "text": "Проблемада", "isCorrect": false}, {"id": "52-3", "text": "Зерттеу мақсатында", "isCorrect": false}, {"id": "52-4", "text": "Негізгі гипотезада", "isCorrect": false}, {"id": "52-5", "text": "Тапсырмашының көңіл- күйіне", "isCorrect": false}]},
+{"id": 53, "text": "Адамның өзінің еркімен құрылған құжаттар; олар хаттар, өмірбаяндамалар, мемуарлар, күнделіктердің жиынтық атауын көрсетіңіз:", "options": [{"id": "53-1", "text": "Жеке құжаттар", "isCorrect": true}, {"id": "53-2", "text": "Жазбаша құжаттар", "isCorrect": false}, {"id": "53-3", "text": "Ғылыми баяндамалар", "isCorrect": false}, {"id": "53-4", "text": "Статистикалық құжаттар", "isCorrect": false}, {"id": "53-5", "text": "Техникалық құжаттар", "isCorrect": false}]},
+{"id": 54, "text": "Жалпы жиынтыққа параметрлер сәйкес келуі көрсетілген бойынша – ненің талабы екенін көрсетіңіз:", "options": [{"id": "54-1", "text": "Статистикалық репрезентативтік іріктеудің", "isCorrect": true}, {"id": "54-2", "text": "Мақсаттық іріктеудің", "isCorrect": false}, {"id": "54-3", "text": "Сапалық іріктеудің", "isCorrect": false}, {"id": "54-4", "text": "Іріктеудің", "isCorrect": false}, {"id": "54-5", "text": "Сериялық іріктеу", "isCorrect": false}]},
+{"id": 55, "text": "Зерттеу процесін ұйымдастыратын негізгі методологиялық инструментті атаңыз:", "options": [{"id": "55-1", "text": "Гипотеза", "isCorrect": true}, {"id": "55-2", "text": "Іріктеу", "isCorrect": false}, {"id": "55-3", "text": "Мақсат", "isCorrect": false}, {"id": "55-4", "text": "Міндеттер", "isCorrect": false}, {"id": "55-5", "text": "Инструментарий", "isCorrect": false}]},
+{"id": 56, "text": "Зерттеу процесі қайда бағытталатынын көрсетіңіз:", "options": [{"id": "56-1", "text": "Зерттеудің объектісіне", "isCorrect": true}, {"id": "56-2", "text": "Зерттеудің пәніне", "isCorrect": false}, {"id": "56-3", "text": "Зерттеудің пәні", "isCorrect": false}, {"id": "56-4", "text": "Зерттеудің проблемасына", "isCorrect": false}, {"id": "56-5", "text": "Зерттеудің мақсатына", "isCorrect": false}]},
+{"id": 57, "text": "Сапалық зерттеуге сәйкес келетін талдаудың логикасын атаңыз:", "options": [{"id": "57-1", "text": "Индуктивті", "isCorrect": true}, {"id": "57-2", "text": "Дедуктивті", "isCorrect": false}, {"id": "57-3", "text": "Қатаң", "isCorrect": false}, {"id": "57-4", "text": "Жұмсақ.", "isCorrect": false}, {"id": "57-5", "text": "Жүйелік", "isCorrect": false}]},
+{"id": 58, "text": "Зерттеу объектісі немесе пәннің сандық-сапалық белгілерін анықтауға бағытталған бір сұрақтар жүйесін көрсетіңіз:", "options": [{"id": "58-1", "text": "Әлеуметтік анкета", "isCorrect": true}, {"id": "58-2", "text": "Интервью алу", "isCorrect": false}, {"id": "58-3", "text": "Контент-анализ", "isCorrect": false}, {"id": "58-4", "text": "Бағдарлама жасау", "isCorrect": false}, {"id": "58-5", "text": "Методология әрекеті", "isCorrect": false}]},
+{"id": 59, "text": "«Көшірілген, ізбасушы модернизация» ұғымын белгілейтін терминді көрсетіңіз:", "options": [{"id": "59-1", "text": "Органикалық емес модернизация", "isCorrect": true}, {"id": "59-2", "text": "Органикалық модернизация", "isCorrect": false}, {"id": "59-3", "text": "Рецидивтік модернизация", "isCorrect": false}, {"id": "59-4", "text": "Комплексті модернизация", "isCorrect": false}, {"id": "59-5", "text": "Тарихи модернизация", "isCorrect": false}]},
+{"id": 60, "text": "Социологияның негізін қалаған ғалымды атаңыз:", "options": [{"id": "60-1", "text": "О. Конт", "isCorrect": true}, {"id": "60-2", "text": "Г. Спенсер", "isCorrect": false}, {"id": "60-3", "text": "М. Вебер", "isCorrect": false}, {"id": "60-4", "text": "Г. Зиммель", "isCorrect": false}, {"id": "60-5", "text": "Т. Парсонс", "isCorrect": false}]},
+{"id": 61, "text": "О. Конт социологиядағы концепциясын көрсетіңіз:", "options": [{"id": "61-1", "text": "Позитивизм", "isCorrect": true}, {"id": "61-2", "text": "Тарихи релятивизм", "isCorrect": false}, {"id": "61-3", "text": "Формализм", "isCorrect": false}, {"id": "61-4", "text": "Реллятивизм", "isCorrect": false}, {"id": "61-5", "text": "Структурализм", "isCorrect": false}]},
+{"id": 62, "text": "“Құрлымдық антропология” жұмысының авторын табыңыз:", "options": [{"id": "62-1", "text": "К. Леви – Стросс", "isCorrect": true}, {"id": "62-2", "text": "Л. Леви – Брюлль", "isCorrect": false}, {"id": "62-3", "text": "О. Кант", "isCorrect": false}, {"id": "62-4", "text": "Ж. Сен – Симон", "isCorrect": false}, {"id": "62-5", "text": "Р. Мертон", "isCorrect": false}]},
+{"id": 63, "text": "Адамзат ой дамуындағы О. Конт белгілеген кезеңдерді атаңыз:", "options": [{"id": "63-1", "text": "Теологиялық, метафизикалық, ғылыми", "isCorrect": true}, {"id": "63-2", "text": "Теологиялық, ғылыми, тарихи", "isCorrect": false}, {"id": "63-3", "text": "Метафизикалық, ғылыми, діни", "isCorrect": false}, {"id": "63-4", "text": "Метафизикалық, теологиялық.,әдістеме", "isCorrect": false}, {"id": "63-5", "text": "Теологиялық, құрылымдық, позитивті", "isCorrect": false}]},
+{"id": 64, "text": "Конт бойынша әлеуметтік статика нені оқытатын көрсетіңіз:", "options": [{"id": "64-1", "text": "Қоғамдық құрылыстың көрінісін", "isCorrect": true}, {"id": "64-2", "text": "Қоғамдық өмірдің процестерін, онын дамуы", "isCorrect": false}, {"id": "64-3", "text": "Әлеуметтік өлшемдерді қалыптасу процестері", "isCorrect": false}, {"id": "64-4", "text": "Әлеуметтік процестердің зандылықтары", "isCorrect": false}, {"id": "64-5", "text": "Әлеуметтік мәдени жүйелер", "isCorrect": false}]},
+{"id": 65, "text": "Конт бойынша әлеуметтік динамика нені оқытататынын көрсетіңіз:", "options": [{"id": "65-1", "text": "Қоғамдық өміріндегі процестер және онын дамуы", "isCorrect": true}, {"id": "65-2", "text": "Қоғамдық құрылымның көрінісі", "isCorrect": false}, {"id": "65-3", "text": "Әлеуметтік өлшемдердің процесі", "isCorrect": false}, {"id": "65-4", "text": "Әлеуметтік процестін зандылықтары", "isCorrect": false}, {"id": "65-5", "text": "Әлеуметтік мәдени жүйелер", "isCorrect": false}]},
+{"id": 66, "text": "Социология өзінің 2-ші отанын тапқан елді көрсетіңіз:", "options": [{"id": "66-1", "text": "Англия", "isCorrect": true}, {"id": "66-2", "text": "Германия", "isCorrect": false}, {"id": "66-3", "text": "Ресей", "isCorrect": false}, {"id": "66-4", "text": "Америка", "isCorrect": false}, {"id": "66-5", "text": "Франция", "isCorrect": false}]},
+{"id": 67, "text": "Қоғамды Г.Спенсер қандай құбылыспен жүргізгенін табыңыз:", "options": [{"id": "67-1", "text": "Биологиялық организм", "isCorrect": true}, {"id": "67-2", "text": "Физикалық дене", "isCorrect": false}, {"id": "67-3", "text": "Әлеуметтік психология", "isCorrect": false}, {"id": "67-4", "text": "Индивидтік психология", "isCorrect": false}, {"id": "67-5", "text": "Биология ағза", "isCorrect": false}]},
+{"id": 68, "text": "Г. Спенсерге тән қасиетті ашыңыз:", "options": [{"id": "68-1", "text": "Эволюциялық тоқталым", "isCorrect": true}, {"id": "68-2", "text": "Тарихи тоқталым", "isCorrect": false}, {"id": "68-3", "text": "Динамикалық тоқталым", "isCorrect": false}, {"id": "68-4", "text": "Рационалды тоқталым", "isCorrect": false}, {"id": "68-5", "text": "Детерменистік тоқталым", "isCorrect": false}]},
+{"id": 69, "text": "Г. Спенсер бойынша эволюцияның мәнін ашыңыз:", "options": [{"id": "69-1", "text": "Интеграция материясы", "isCorrect": true}, {"id": "69-2", "text": "Градация материясы", "isCorrect": false}, {"id": "69-3", "text": "Деградация материясы", "isCorrect": false}, {"id": "69-4", "text": "Дифференциация материясы", "isCorrect": false}, {"id": "69-5", "text": "Материялық дезинтеграциясы", "isCorrect": false}]},
+{"id": 70, "text": "Г. Спенсер қоғамды қандай типтерге бөлгенін көрсетіңіз:", "options": [{"id": "70-1", "text": "Әскери, индустриалдық", "isCorrect": true}, {"id": "70-2", "text": "Әскери, дәстүр", "isCorrect": false}, {"id": "70-3", "text": "Индустриалдық, постиндустриалдық", "isCorrect": false}, {"id": "70-4", "text": "Архаикалық, постиндустриалдық", "isCorrect": false}, {"id": "70-5", "text": "Индустрияға дейін, постиндустриалды", "isCorrect": false}]},
+{"id": 71, "text": "Г. Спенсердің эволюциялық концепциясының негізінде кімнің идеялары жатқанын табыңыз:", "options": [{"id": "71-1", "text": "Ч. Дарвин", "isCorrect": true}, {"id": "71-2", "text": "Т. Дрейка", "isCorrect": false}, {"id": "71-3", "text": "Дж. Миллса", "isCorrect": false}, {"id": "71-4", "text": "Р. Вагнер", "isCorrect": false}, {"id": "71-5", "text": "К. Маркс", "isCorrect": false}]},
+{"id": 72, "text": "Г. Спенсер бойынша қоғамның ең жақсы түрін табыңыз:", "options": [{"id": "72-1", "text": "Әскери қоғам", "isCorrect": true}, {"id": "72-2", "text": "Индустриалдық қоғам", "isCorrect": false}, {"id": "72-3", "text": "Дәстүрлі қоғам", "isCorrect": false}, {"id": "72-4", "text": "Жабайы қоғам", "isCorrect": false}, {"id": "72-5", "text": "Дұрыс емес", "isCorrect": false}]},
+{"id": 73, "text": "Г. Спенсер бойынша “Индивид мемлекет үшін” девизі қай қоғамға тән екенін табыңыз:", "options": [{"id": "73-1", "text": "Әскери", "isCorrect": true}, {"id": "73-2", "text": "Постиндустриалды", "isCorrect": false}, {"id": "73-3", "text": "Ашық.", "isCorrect": false}, {"id": "73-4", "text": "Индустриалды", "isCorrect": false}, {"id": "73-5", "text": "Өндірістік", "isCorrect": false}]},
+{"id": 74, "text": "К. Маркс бойынша прогресшіл болатын тапты көрсетіңіз:", "options": [{"id": "74-1", "text": "Пролетариат", "isCorrect": true}, {"id": "74-2", "text": "Шаруалар", "isCorrect": false}, {"id": "74-3", "text": "Буржуазия", "isCorrect": false}, {"id": "74-4", "text": "Құлдар", "isCorrect": false}, {"id": "74-5", "text": "Қысым", "isCorrect": false}]},
+{"id": 75, "text": "Кули бойынша адамның мәнін табыңыз:", "options": [{"id": "75-1", "text": "Адамдардың қоршаған ортаның көзқарасына психологиялық реакцияларының жиынтығы.", "isCorrect": true}, {"id": "75-2", "text": "Әлеуметтік агрегат және мінез- құлық әрекеттер", "isCorrect": false}, {"id": "75-3", "text": "Қарапайым абстракция", "isCorrect": false}, {"id": "75-4", "text": "Қоғамның ячейкасы", "isCorrect": false}, {"id": "75-5", "text": "Әлеуметтік бірлік", "isCorrect": false}]},
+{"id": 76, "text": "“Айнадағы - Мен” концепциясының авторын атаңыз:", "options": [{"id": "76-1", "text": "Ч. Кули", "isCorrect": true}, {"id": "76-2", "text": "О. Конт", "isCorrect": false}, {"id": "76-3", "text": "Э. Фромм", "isCorrect": false}, {"id": "76-4", "text": "Г.Тард", "isCorrect": false}, {"id": "76-5", "text": "Дж. Мид", "isCorrect": false}]},
+{"id": 77, "text": "“Алғашқы топ”- ұғымының авторын атаңыз:", "options": [{"id": "77-1", "text": "Ч. Кули", "isCorrect": true}, {"id": "77-2", "text": "О. Конт", "isCorrect": false}, {"id": "77-3", "text": "Э. Фромм", "isCorrect": false}, {"id": "77-4", "text": "А. Адлер", "isCorrect": false}, {"id": "77-5", "text": "Дж. Мид", "isCorrect": false}]},
+{"id": 78, "text": "Кішігірім қатысушылардың жақындығы, салыстырмалығы тұрақтылығы, ассоциялық бірлестігімен анықталатын индивидтердің әлеуметтік табиғатты идеалдарымен құндылық бағыттарын қалыптасуының негізін көрсетіңіз:", "options": [{"id": "78-1", "text": "Алғашқы топ", "isCorrect": true}, {"id": "78-2", "text": "Екінші қатардағы топ", "isCorrect": false}, {"id": "78-3", "text": "Агрегациялық топ", "isCorrect": false}, {"id": "78-4", "text": "Ұжымдық топ", "isCorrect": false}, {"id": "78-5", "text": "Социэталдық қоғамдастық.", "isCorrect": false}]},
+{"id": 79, "text": "Француз социология мектебінің негізін қалаған ғалымды көрсетіңіз:", "options": [{"id": "79-1", "text": "Э. Дюркгейм", "isCorrect": true}, {"id": "79-2", "text": "Ч. Кули", "isCorrect": false}, {"id": "79-3", "text": "О. Конт", "isCorrect": false}, {"id": "79-4", "text": "М. Вебер", "isCorrect": false}, {"id": "79-5", "text": "А. Камю", "isCorrect": false}]},
+{"id": 80, "text": "\"Социологияның атасы\" ретінде Дюркгейм атаған ғалымды көрсетіңіз:", "options": [{"id": "80-1", "text": "О. Конт", "isCorrect": true}, {"id": "80-2", "text": "К. Маркс", "isCorrect": false}, {"id": "80-3", "text": "Г. Спенсер", "isCorrect": false}, {"id": "80-4", "text": "М. Вебер", "isCorrect": false}, {"id": "80-5", "text": "А. Камю", "isCorrect": false}]},
+{"id": 81, "text": "Дюркгейм социологиясындағы теория мен әдістемелердің негізгі прициптерің анықтайтын терминді көрсетіңіз:", "options": [{"id": "81-1", "text": "Социологизм", "isCorrect": true}, {"id": "81-2", "text": "Рационализм", "isCorrect": false}, {"id": "81-3", "text": "Идеализм", "isCorrect": false}, {"id": "81-4", "text": "Субъективизм", "isCorrect": false}, {"id": "81-5", "text": "Рефлексия", "isCorrect": false}]},
+{"id": 82, "text": "Дюркгейм әдістемесінің негізгі принципін көрсетіңіз:", "options": [{"id": "82-1", "text": "Әлеуметтік фактіні зат ретінде", "isCorrect": true}, {"id": "82-2", "text": "Әлеуметтік фактылардың субъективтігі", "isCorrect": false}, {"id": "82-3", "text": "Әлеуметтік фактылар бағынышты ретінде", "isCorrect": false}, {"id": "82-4", "text": "Әлеуметтік фактылар қатнас ретінде", "isCorrect": false}, {"id": "82-5", "text": "Әлеуметтік фактолар қызметімен байланысы", "isCorrect": false}]},
+{"id": 83, "text": "Дюркгейм пікірі бойынша социология пәнін көрсетіңіз:", "options": [{"id": "83-1", "text": "Әлеуметтік факт", "isCorrect": true}, {"id": "83-2", "text": "Индивид мінез", "isCorrect": false}, {"id": "83-3", "text": "Топ ортасы", "isCorrect": false}, {"id": "83-4", "text": "Әлеуметтік агрегация", "isCorrect": false}, {"id": "83-5", "text": "Социеталды қоғам", "isCorrect": false}]},
+{"id": 84, "text": "Дюркгейм бойынша әлеуметтік институтты көрсетіңіз:", "options": [{"id": "84-1", "text": "Ерекше болмыс-топтардың орнатқан тәртібі, сенім жағдайлары", "isCorrect": true}, {"id": "84-2", "text": "Әлеуметтік әрекеттердің тұрақты құрлымы іс- әрекеті", "isCorrect": false}, {"id": "84-3", "text": "Әртүрлі типизация және әртүрлі ағымдар", "isCorrect": false}, {"id": "84-4", "text": "Әлеуметтерліндірген дене немесе ағза", "isCorrect": false}, {"id": "84-5", "text": "Әлеуметтік қатынастардың тұрақты құрылым", "isCorrect": false}]},
+{"id": 85, "text": "Дюркгейм социология әдістемесі және теорияның принциптеріне тоқталып өткен еңбегін көрсетіңіз:", "options": [{"id": "85-1", "text": "Социология әдісі", "isCorrect": true}, {"id": "85-2", "text": "Социология тарихы", "isCorrect": false}, {"id": "85-3", "text": "Өз-өзіне қол салу", "isCorrect": false}, {"id": "85-4", "text": "Еңбектің бөлінуі", "isCorrect": false}, {"id": "85-5", "text": "Қазіргі жүйелер", "isCorrect": false}]},
+{"id": 86, "text": "Дюркгейм концепциясында басты социлогиялық идеяны көрсетіңіз:", "options": [{"id": "86-1", "text": "Ынтымақтастық", "isCorrect": true}, {"id": "86-2", "text": "Номинализм", "isCorrect": false}, {"id": "86-3", "text": "Индивидуализм", "isCorrect": false}, {"id": "86-4", "text": "Субъективизм", "isCorrect": false}, {"id": "86-5", "text": "Детерминизм", "isCorrect": false}]},
+{"id": 87, "text": "Дюркгейм белгілеген ынтымақтың әлеуметтік түрлерін атаңыз:", "options": [{"id": "87-1", "text": "Механикалық, органикалық", "isCorrect": true}, {"id": "87-2", "text": "Органикалық, органикалық емес", "isCorrect": false}, {"id": "87-3", "text": "Механикалық, органикалық емес", "isCorrect": false}, {"id": "87-4", "text": "Механикалық, әлеуметтік", "isCorrect": false}, {"id": "87-5", "text": "Әлеуметтік, органикалық.", "isCorrect": false}]},
+{"id": 88, "text": "Дюркгейм бойынша қоғамның түріне жататын органикалық бірлестікті көрсетіңіз:", "options": [{"id": "88-1", "text": "Индустриалдық", "isCorrect": true}, {"id": "88-2", "text": "Дәстүрлік", "isCorrect": false}, {"id": "88-3", "text": "Қоғамдық", "isCorrect": false}, {"id": "88-4", "text": "Жабайы", "isCorrect": false}, {"id": "88-5", "text": "Әлеуметтік", "isCorrect": false}]},
+{"id": 89, "text": "Дюркгейм бойынша қоғамдық өмірмен оның дамуының қайнар көзімен реттеуші элементті:", "options": [{"id": "89-1", "text": "Ұжымдық сана", "isCorrect": true}, {"id": "89-2", "text": "Жекелей сана", "isCorrect": false}, {"id": "89-3", "text": "Кәсіптік сана", "isCorrect": false}, {"id": "89-4", "text": "Әлеуметтік стереотип", "isCorrect": false}, {"id": "89-5", "text": "Құқықтық сана", "isCorrect": false}]},
+{"id": 90, "text": "“Жақсы қоғам” еңбектің авторын көрсетіңіз:", "options": [{"id": "90-1", "text": "Э. Фромм", "isCorrect": true}, {"id": "90-2", "text": "З. Фрейд", "isCorrect": false}, {"id": "90-3", "text": "Т. Адорно", "isCorrect": false}, {"id": "90-4", "text": "К. Маркс", "isCorrect": false}, {"id": "90-5", "text": "К. Хорни", "isCorrect": false}]},
+{"id": 91, "text": "“Біздің заман диагнозы” еңбектің авторын атаңыз:", "options": [{"id": "91-1", "text": "К. Манхейм", "isCorrect": true}, {"id": "91-2", "text": "Р. Миллс", "isCorrect": false}, {"id": "91-3", "text": "Р. Мертон", "isCorrect": false}, {"id": "91-4", "text": "Дж. Мид", "isCorrect": false}, {"id": "91-5", "text": "Г. Спенсер", "isCorrect": false}]},
+{"id": 92, "text": "Дюркгейм пікіріне сәйкес әлеуметтік аномия көрсеткішін белгілеңіз:", "options": [{"id": "92-1", "text": "Даму", "isCorrect": true}, {"id": "92-2", "text": "Деградация", "isCorrect": false}, {"id": "92-3", "text": "Регресс", "isCorrect": false}, {"id": "92-4", "text": "Прогресс", "isCorrect": false}, {"id": "92-5", "text": "Дифференциация", "isCorrect": false}]},
+{"id": 93, "text": "Социологияны қоғамтану деп атауды ұсынған авторды табыңыз:", "options": [{"id": "93-1", "text": "К. Маркс", "isCorrect": true}, {"id": "93-2", "text": "О. Конт", "isCorrect": false}, {"id": "93-3", "text": "Э. Дюркгейм", "isCorrect": false}, {"id": "93-4", "text": "Г. Спенсер", "isCorrect": false}, {"id": "93-5", "text": "К. Поппер", "isCorrect": false}]},
+{"id": 94, "text": "Формальды социологияның негізін қалаушының бірін көрсетіңіз:", "options": [{"id": "94-1", "text": "Г. Зиммель", "isCorrect": true}, {"id": "94-2", "text": "Г. Спенсер", "isCorrect": false}, {"id": "94-3", "text": "О. Конт", "isCorrect": false}, {"id": "94-4", "text": "М. Вебер", "isCorrect": false}, {"id": "94-5", "text": "Э. Дюркгейм", "isCorrect": false}]},
+{"id": 95, "text": "«Қоғам – бұл индивидтердің жиынтығы, яғни психикалық іс-әрекет қосындысының факторы», - деп жазған авторды табыңыз:", "options": [{"id": "95-1", "text": "П.Сорокин", "isCorrect": true}, {"id": "95-2", "text": "Т.Парсонс", "isCorrect": false}, {"id": "95-3", "text": "М.Вебер", "isCorrect": false}, {"id": "95-4", "text": "Г.Спенсер", "isCorrect": false}, {"id": "95-5", "text": "А.Шилз", "isCorrect": false}]},
+{"id": 96, "text": "Қоғамның индустриалдыққа дейінгі, индустриалды, постиндустриалды кезеңдерін белгілеген ғалымды атаңыз:", "options": [{"id": "96-1", "text": "Д.Белл", "isCorrect": true}, {"id": "96-2", "text": "Морис", "isCorrect": false}, {"id": "96-3", "text": "Г.Спенсер", "isCorrect": false}, {"id": "96-4", "text": "Э.Дюркгейм", "isCorrect": false}, {"id": "96-5", "text": "М.Вебер", "isCorrect": false}]},
+{"id": 97, "text": "Қоғамды алғашқы қауымдық құрылысты, құлдық, феодалдық, капиталистік және коммунистік қоғамдар формациясына бөлген ғалымды белгілеңіз:", "options": [{"id": "97-1", "text": "К.Маркс", "isCorrect": true}, {"id": "97-2", "text": "Д.Белл", "isCorrect": false}, {"id": "97-3", "text": "Г.Спенсер", "isCorrect": false}, {"id": "97-4", "text": "Э.Дюркгейм", "isCorrect": false}, {"id": "97-5", "text": "П.Бергер", "isCorrect": false}]},
+{"id": 98, "text": "Қоғамды «ашық» және «жабық» деп бөлген ғалымды атаңыз:", "options": [{"id": "98-1", "text": "К.Поппер", "isCorrect": true}, {"id": "98-2", "text": "П.Сорокин", "isCorrect": false}, {"id": "98-3", "text": "М.Вебер", "isCorrect": false}, {"id": "98-4", "text": "Г.Спенсер", "isCorrect": false}, {"id": "98-5", "text": "Т.Парсонс", "isCorrect": false}]},
+{"id": 99, "text": "О.Конт жазған еңбекті көрсетіңіз:", "options": [{"id": "99-1", "text": "Позитивті философия курсы", "isCorrect": true}, {"id": "99-2", "text": "Капиталистік революция", "isCorrect": false}, {"id": "99-3", "text": "Әлеуметтануға шақыру", "isCorrect": false}, {"id": "99-4", "text": "Капитализм рухы және протестанттық этика", "isCorrect": false}, {"id": "99-5", "text": "Қоғамдық еңбек бөлінісі", "isCorrect": false}]},
+{"id": 100, "text": "«Өзін-өзі өлтіру» еңбегінің авторын белгілеңіз:", "options": [{"id": "100-1", "text": "Э.Дюркгейм", "isCorrect": true}, {"id": "100-2", "text": "О.Конт", "isCorrect": false}, {"id": "100-3", "text": "М.Вебер", "isCorrect": false}, {"id": "100-4", "text": "Г.Торфиннель", "isCorrect": false}, {"id": "100-5", "text": "Дж.Мид", "isCorrect": false}]},
+{"id": 101, "text": "Т.Парсонс қай бағыт өкілі екенін атаңыз:", "options": [{"id": "101-1", "text": "Функционалдық құрылым", "isCorrect": true}, {"id": "101-2", "text": "Этнометодология әдістеме", "isCorrect": false}, {"id": "101-3", "text": "Бихевиоризм әдістеме", "isCorrect": false}, {"id": "101-4", "text": "Феноменологиялық әлеуметтану", "isCorrect": false}, {"id": "101-5", "text": "Экзистенционализм өмір", "isCorrect": false}]},
+{"id": 102, "text": "«Қоғамдық еңбек бөлінісі» еңбегінің авторын көрсетіңіз:", "options": [{"id": "102-1", "text": "Э.Дюркгейм", "isCorrect": true}, {"id": "102-2", "text": "О.Конт", "isCorrect": false}, {"id": "102-3", "text": "М.Вебер", "isCorrect": false}, {"id": "102-4", "text": "Г.Торфиннель", "isCorrect": false}, {"id": "102-5", "text": "Дж. Мид", "isCorrect": false}]},
+{"id": 103, "text": "Әртүрлі индивидтердің әлеуметтік топтардың, топтастықтардың мүдделік қақтығыстарын көрсетіңіз:", "options": [{"id": "103-1", "text": "Шиеленіс", "isCorrect": true}, {"id": "103-2", "text": "Конкуренция", "isCorrect": false}, {"id": "103-3", "text": "Консенсус", "isCorrect": false}, {"id": "103-4", "text": "Подчинение", "isCorrect": false}, {"id": "103-5", "text": "Кооперация", "isCorrect": false}]},
+{"id": 104, "text": "Ақтау, түсіндіру, адам мінез – құлқын заңдастыру ұғымдарына сәйкес келетін терминді табыңыз:", "options": [{"id": "104-1", "text": "Легитимация", "isCorrect": true}, {"id": "104-2", "text": "Объективация", "isCorrect": false}, {"id": "104-3", "text": "Верификация", "isCorrect": false}, {"id": "104-4", "text": "Әлеуметтендіру", "isCorrect": false}, {"id": "104-5", "text": "Рационализация", "isCorrect": false}]},
+{"id": 105, "text": "Өндірістік революция қандай қоғамға өту алғышарты болғанын көрсетіңіз:", "options": [{"id": "105-1", "text": "Индустриалды", "isCorrect": true}, {"id": "105-2", "text": "Постиндустриалды", "isCorrect": false}, {"id": "105-3", "text": "Социалистік", "isCorrect": false}, {"id": "105-4", "text": "Дәстүрлі", "isCorrect": false}, {"id": "105-5", "text": "Архаикалық", "isCorrect": false}]},
+{"id": 106, "text": "Әлеуметтендірудің бір негізгі механизмін белгілеңіз:", "options": [{"id": "106-1", "text": "Дифференциация", "isCorrect": true}, {"id": "106-2", "text": "Адаптация", "isCorrect": false}, {"id": "106-3", "text": "Специализация", "isCorrect": false}, {"id": "106-4", "text": "Идентификация", "isCorrect": false}, {"id": "106-5", "text": "Аккультурация", "isCorrect": false}]},
+{"id": 107, "text": "«Салауатты қоғам» еңбегінің авторын белгілеңіз:", "options": [{"id": "107-1", "text": "Э. Фромм", "isCorrect": true}, {"id": "107-2", "text": "З. Фрейд", "isCorrect": false}, {"id": "107-3", "text": "Э. Эриксон", "isCorrect": false}, {"id": "107-4", "text": "К. Хорни", "isCorrect": false}, {"id": "107-5", "text": "К. Юнг", "isCorrect": false}]},
+{"id": 108, "text": "Индивидтердің біртұтас ретінде ынтымақтастығын көрсетіңіз:", "options": [{"id": "108-1", "text": "Әлеуметтік топ", "isCorrect": true}, {"id": "108-2", "text": "Партия", "isCorrect": false}, {"id": "108-3", "text": "Қозғалыс", "isCorrect": false}, {"id": "108-4", "text": "Қоғамдық", "isCorrect": false}, {"id": "108-5", "text": "Толпа", "isCorrect": false}]},
+{"id": 109, "text": "«Аномия» түсінігін енгізген әлеуметтану ғалымның есімін атаңыз:", "options": [{"id": "109-1", "text": "Э. Дюркгейм", "isCorrect": true}, {"id": "109-2", "text": "Г. Спенсер", "isCorrect": false}, {"id": "109-3", "text": "Р. Мертон", "isCorrect": false}, {"id": "109-4", "text": "А. Шюц", "isCorrect": false}, {"id": "109-5", "text": "М. Вебер", "isCorrect": false}]},
+{"id": 110, "text": "Әлеуметтік норма және қарым-қатынастарды сақтағысы келетін топты белгілеңіз:", "options": [{"id": "110-1", "text": "Консерватор", "isCorrect": true}, {"id": "110-2", "text": "Анархист", "isCorrect": false}, {"id": "110-3", "text": "Революционер", "isCorrect": false}, {"id": "110-4", "text": "Радикал", "isCorrect": false}, {"id": "110-5", "text": "Социалист", "isCorrect": false}]},
+{"id": 111, "text": "Қоғамда әлеуметтік теңсіздікті, оның жікке бөлінуін сипаттайтын түсінікті белгілеңіз:", "options": [{"id": "111-1", "text": "Әлеуметтік стратификация", "isCorrect": true}, {"id": "111-2", "text": "Әлеуметтік құрылым", "isCorrect": false}, {"id": "111-3", "text": "Әлеуметтік – таптық құрылым", "isCorrect": false}, {"id": "111-4", "text": "Әлеуметтік жүйе", "isCorrect": false}, {"id": "111-5", "text": "Қоғамдық жүйе", "isCorrect": false}]},
+{"id": 112, "text": "Әлеуметтанудың негізгі ұғымдарының бірін атаңыз?", "options": [{"id": "112-1", "text": "Әлеуметтік жүйе", "isCorrect": true}, {"id": "112-2", "text": "Әлеуметтік философия", "isCorrect": false}, {"id": "112-3", "text": "Психология", "isCorrect": false}, {"id": "112-4", "text": "Саяси процесс", "isCorrect": false}, {"id": "112-5", "text": "Экономикалық факт", "isCorrect": false}]},
+{"id": 113, "text": "Әлеуметтану дегеніміз:", "options": [{"id": "113-1", "text": "Индивидтердің әлеуметтік өмірі немесе әлеуметтік қарым-қатынас жүйесіндегі тұлғалар туралы ғылым", "isCorrect": true}, {"id": "113-2", "text": "Діни көзқарастар туралы", "isCorrect": false}, {"id": "113-3", "text": "Саяси және әлеуметтік өмір туралы", "isCorrect": false}, {"id": "113-4", "text": "Этикалық құндылықтар туралы", "isCorrect": false}, {"id": "113-5", "text": "Жеке адамның мінез-құлқы туралы", "isCorrect": false}]},
+{"id": 114, "text": "Дисфункция теориясының авторы:", "options": [{"id": "114-1", "text": "Р. Мертон", "isCorrect": true}, {"id": "114-2", "text": "Т. Парсонс", "isCorrect": false}, {"id": "114-3", "text": "Г. Зиммель", "isCorrect": false}, {"id": "114-4", "text": "Е. Хомманс", "isCorrect": false}, {"id": "114-5", "text": "Ю. Хабермас", "isCorrect": false}]},
+{"id": 115, "text": "Р.Мертон қай теорияның авторы:", "options": [{"id": "115-1", "text": "Орта деңгей теориясы", "isCorrect": true}, {"id": "115-2", "text": "Алғашқы топтардың теориясы", "isCorrect": false}, {"id": "115-3", "text": "“Айналық Мен” теориясы", "isCorrect": false}, {"id": "115-4", "text": "Жалпыланған өзге теориясы", "isCorrect": false}, {"id": "115-5", "text": "Психоанализ", "isCorrect": false}]},
+{"id": 116, "text": "Символикалық интеракционизмнің өкілі:", "options": [{"id": "116-1", "text": "Дж. Мид", "isCorrect": true}, {"id": "116-2", "text": "П. Бергер", "isCorrect": false}, {"id": "116-3", "text": "Т. Парсонс.", "isCorrect": false}, {"id": "116-4", "text": "Б. Скиннер", "isCorrect": false}, {"id": "116-5", "text": "Н. Луман.", "isCorrect": false}]},
+{"id": 117, "text": "Парадигма- бұл:", "options": [{"id": "117-1", "text": "Белгілі ғылыми тән құндылықтарды бағыттау, стандарттары зерттеу", "isCorrect": true}, {"id": "117-2", "text": "Зерттеу әдісі", "isCorrect": false}, {"id": "117-3", "text": "Интерпретация әдісі", "isCorrect": false}, {"id": "117-4", "text": "Таным субъектісін қатынастары", "isCorrect": false}, {"id": "117-5", "text": "Сәйкес дәуірдегі таным бағыттары және ойлау стилі", "isCorrect": false}]},
+{"id": 118, "text": "Урбанизация бұл:", "options": [{"id": "118-1", "text": "Қалалардың өсуі", "isCorrect": true}, {"id": "118-2", "text": "Индустриалдыға дейінгі қоғамнан индустралдыға, одан постиндустриалдыға көшу", "isCorrect": false}, {"id": "118-3", "text": "Адамдардың қалаларға көшуі және қалалық құндылықтардың бүкіл тұрғындарға таралуы", "isCorrect": false}, {"id": "118-4", "text": "Ортақ өмірге қатысты артықшылықтардың болмауы", "isCorrect": false}, {"id": "118-5", "text": "Жұрыс тұрыс немесе мәдениет элементерін қабылдау", "isCorrect": false}]},
+{"id": 119, "text": "Жалпы қабылданған үлгілерге сәйкес келетін индивидтердің мінез-құлқы:", "options": [{"id": "119-1", "text": "Конформизм", "isCorrect": true}, {"id": "119-2", "text": "Нонконформизм", "isCorrect": false}, {"id": "119-3", "text": "Пацифизм", "isCorrect": false}, {"id": "119-4", "text": "Обскурантизм", "isCorrect": false}, {"id": "119-5", "text": "Ретритизм", "isCorrect": false}]},
+{"id": 120, "text": "Әлеуметтік статус – ол:", "options": [{"id": "120-1", "text": "Индивидтің қоғамдағы орны", "isCorrect": true}, {"id": "120-2", "text": "Референттік топ", "isCorrect": false}, {"id": "120-3", "text": "Адамның қоғамдағы орнын ауыстыруы", "isCorrect": false}, {"id": "120-4", "text": "Іс қимылдың белгілі бір үрдісі", "isCorrect": false}, {"id": "120-5", "text": "Адам типі", "isCorrect": false}]},
+{"id": 121, "text": "Бір рөлдің өлшемдері мен құндылықтары басқа рөлдің құндылықтары мен нормаларына қайшы келетін жағдай:", "options": [{"id": "121-1", "text": "Рөлдік қақтығыс", "isCorrect": true}, {"id": "121-2", "text": "Ұқсастықтың дағдарысы", "isCorrect": false}, {"id": "121-3", "text": "Құндылық қақтығыс", "isCorrect": false}, {"id": "121-4", "text": "Өлшемдік қақтығыс", "isCorrect": false}, {"id": "121-5", "text": "Статустық шиеленіс", "isCorrect": false}]},
+{"id": 122, "text": "Рөлдік экспектация – бұл:", "options": [{"id": "122-1", "text": "Рөлдік күтулер", "isCorrect": true}, {"id": "122-2", "text": "Жүріс-тұрысты анықтайтын қондырғы", "isCorrect": false}, {"id": "122-3", "text": "Эмоция", "isCorrect": false}, {"id": "122-4", "text": "Индивидтің статустық мінездемесі", "isCorrect": false}, {"id": "122-5", "text": "Құндылықтық ориентация", "isCorrect": false}]},
+{"id": 123, "text": "Туа біткен аскрептивті статусқа жатады:", "options": [{"id": "123-1", "text": "Жыныс", "isCorrect": true}, {"id": "123-2", "text": "Лауазым", "isCorrect": false}, {"id": "123-3", "text": "Білімі", "isCorrect": false}, {"id": "123-4", "text": "Кәсіп", "isCorrect": false}, {"id": "123-5", "text": "Азаматтық", "isCorrect": false}]},
+{"id": 124, "text": "Әлеуметтендіру – ол:", "options": [{"id": "124-1", "text": "Әлеуметтік рөлдерді және мәдени құндылықтарды қабылдау", "isCorrect": true}, {"id": "124-2", "text": "Қоғамдағы индивидтің жағдайы", "isCorrect": false}, {"id": "124-3", "text": "Индивидті шектеу", "isCorrect": false}, {"id": "124-4", "text": "Әлеуметтік ортамен қарым – қатынас", "isCorrect": false}, {"id": "124-5", "text": "Әлеуметтік статустың өзгеруі", "isCorrect": false}]},
+{"id": 125, "text": "Әлеуметтендірудің негізгі механизмдерінің бірі:", "options": [{"id": "125-1", "text": "Идентификация", "isCorrect": true}, {"id": "125-2", "text": "Аккультурация", "isCorrect": false}, {"id": "125-3", "text": "Адаптация", "isCorrect": false}, {"id": "125-4", "text": "Специализация", "isCorrect": false}, {"id": "125-5", "text": "Дифференциация", "isCorrect": false}]},
+{"id": 126, "text": "Социомәдени құбылыстар жүйесінің өзгеру процесі:", "options": [{"id": "126-1", "text": "Ресоциализация", "isCorrect": true}, {"id": "126-2", "text": "Социализация", "isCorrect": false}, {"id": "126-3", "text": "Десоциализация", "isCorrect": false}, {"id": "126-4", "text": "Идентификация", "isCorrect": false}, {"id": "126-5", "text": "Дифференциация", "isCorrect": false}]},
+{"id": 127, "text": "Социомәдени құбылыстар жүйесінің дағдарысын білдіретін процесс:", "options": [{"id": "127-1", "text": "Десоциализация", "isCorrect": true}, {"id": "127-2", "text": "Ресоциализация", "isCorrect": false}, {"id": "127-3", "text": "Социализация", "isCorrect": false}, {"id": "127-4", "text": "Идентификация", "isCorrect": false}, {"id": "127-5", "text": "Дифференциация", "isCorrect": false}]},
+{"id": 128, "text": "Норманы сақтау және әлеуметтік жазалау:", "options": [{"id": "128-1", "text": "Санкция", "isCorrect": true}, {"id": "128-2", "text": "Стигматизация", "isCorrect": false}, {"id": "128-3", "text": "Рационализация", "isCorrect": false}, {"id": "128-4", "text": "Дискриминация", "isCorrect": false}, {"id": "128-5", "text": "Сакрализация", "isCorrect": false}]},
+{"id": 129, "text": "Әлеуметтік стереотип:", "options": [{"id": "129-1", "text": "Әлеуметтік объектілер туралы тұрақты көзқарас", "isCorrect": true}, {"id": "129-2", "text": "Эмпирикалық таным бойынша, құралған көзқастар", "isCorrect": false}, {"id": "129-3", "text": "Көзқарастардың әрдайым өзгеріп тұратын жүйесі", "isCorrect": false}, {"id": "129-4", "text": "Әлеуметтік мәдени козқарас құрылу процесі", "isCorrect": false}, {"id": "129-5", "text": "Эмпирикалық таным", "isCorrect": false}]},
+{"id": 130, "text": "Басқаның өмір салтына, мінез-құлқына, пікіріне шыдамдылық:", "options": [{"id": "130-1", "text": "Толеранттылық", "isCorrect": true}, {"id": "130-2", "text": "Ксенофобия", "isCorrect": false}, {"id": "130-3", "text": "Ментальность", "isCorrect": false}, {"id": "130-4", "text": "Девиация", "isCorrect": false}, {"id": "130-5", "text": "Эгалитарлық", "isCorrect": false}]},
+{"id": 131, "text": "Әлеуметтік әрекет – бұл:", "options": [{"id": "131-1", "text": "Саналы түрде басқаға бағытталып жасалған әрекет", "isCorrect": true}, {"id": "131-2", "text": "Жабық ортадағы индивидуалды мінез-құлық", "isCorrect": false}, {"id": "131-3", "text": "Эмоция әсерінен болатын әрекет", "isCorrect": false}, {"id": "131-4", "text": "Спонтанды әрекет", "isCorrect": false}, {"id": "131-5", "text": "Аффективті жағдайдағы әрекет", "isCorrect": false}]},
+{"id": 132, "text": "Әлеуметтік статус – ол:", "options": [{"id": "132-1", "text": "Индивидтің қоғамдағы орны", "isCorrect": true}, {"id": "132-2", "text": "Референттік топ", "isCorrect": false}, {"id": "132-3", "text": "Адамның қоғамдағы орнын ауыстыруы", "isCorrect": false}, {"id": "132-4", "text": "Іс қимылдың белгілі бір үрдісі", "isCorrect": false}, {"id": "132-5", "text": "Адам типі", "isCorrect": false}]},
+{"id": 133, "text": "Бір рөлдің өлшемдері мен құндылықтары басқа рөлдің құндылықтары мен нормаларына қайшы келетін жағдай:", "options": [{"id": "133-1", "text": "Рөлдік қақтығыс", "isCorrect": true}, {"id": "133-2", "text": "Ұқсастықтың дағдарысы", "isCorrect": false}, {"id": "133-3", "text": "Құндылық қақтығыс", "isCorrect": false}, {"id": "133-4", "text": "Өлшемдік қақтығыс", "isCorrect": false}, {"id": "133-5", "text": "Статустық шиеленіс", "isCorrect": false}]},
+{"id": 134, "text": "Әлеуметтендірудің негізгі механизмдерінің бірі:", "options": [{"id": "134-1", "text": "Идентификация", "isCorrect": true}, {"id": "134-2", "text": "Аккультурация", "isCorrect": false}, {"id": "134-3", "text": "Адаптация", "isCorrect": false}, {"id": "134-4", "text": "Специализация", "isCorrect": false}, {"id": "134-5", "text": "Дифференциация", "isCorrect": false}]},
+{"id": 135, "text": "Қазіргі әлемдегі адамның саяси-этникалық ұқсастығы:", "options": [{"id": "135-1", "text": "Ұлттық ұқсастық", "isCorrect": true}, {"id": "135-2", "text": "Саяси ұқсастық", "isCorrect": false}, {"id": "135-3", "text": "Гендерлік ұқсастық", "isCorrect": false}, {"id": "135-4", "text": "Конфессионалды ұқсастық", "isCorrect": false}, {"id": "135-5", "text": "Гендерлік социализация", "isCorrect": false}]},
+{"id": 136, "text": "Кәсіби ұқсастық:", "options": [{"id": "136-1", "text": "Индивидтің белгілі бір қызметі шеңберінде қалыптасқан идентификация процесі", "isCorrect": true}, {"id": "136-2", "text": "Қазіргі әлемдегі адамның саяси этникалық ұқсастығы", "isCorrect": false}, {"id": "136-3", "text": "Индивидтің белгілі бір діни ұйым шеңберінде қалыптасқан идентификация процесі", "isCorrect": false}, {"id": "136-4", "text": "Өзін-өзі белгілі бір топтың шығу тегіне немесе жылпылық негізіндегі мәдени нормалармен ұқсату үрдісі", "isCorrect": false}, {"id": "136-5", "text": "Белгілі бір мамандыққа оқыту", "isCorrect": false}]},
+{"id": 137, "text": "Ұлттық ұқсастық:", "options": [{"id": "137-1", "text": "Қазіргі әлемдегі адамның саяси этникалық ұқсастығы", "isCorrect": true}, {"id": "137-2", "text": "Индивидтің белгілі бір қызметі шеңберінде қалыптасқан идентификация процесі", "isCorrect": false}, {"id": "137-3", "text": "Индивидтің белгілі бір діни ұйым шеңберінде қалыптасқан идентификация процесі", "isCorrect": false}, {"id": "137-4", "text": "Өзін-өзі белгілі бір топтың шығу тегіне немесе жылпылық негізіндегі мәдени нормалармен ұқсату үрдісі", "isCorrect": false}, {"id": "137-5", "text": "Белгілі бір мамандыққа оқыту", "isCorrect": false}]},
+{"id": 138, "text": "Конфессионалдық ұқсастық:", "options": [{"id": "138-1", "text": "Индивидтің белгілі бір діни ұйым шеңберінде қалыптасқан идентификация процесі", "isCorrect": true}, {"id": "138-2", "text": "Индивидтің белгілі бір қызметі шеңберінде қалыптасқан идентификация процесі", "isCorrect": false}, {"id": "138-3", "text": "Қазіргі әлемдегі адамның саяси этникалық ұқсастығы", "isCorrect": false}, {"id": "138-4", "text": "Өзін-өзі белгілі бір топтың шығу тегіне немесе жылпылық негізіндегі мәдени нормалармен ұқсату үрдісі", "isCorrect": false}, {"id": "138-5", "text": "Белгілі бір мамандыққа оқыту", "isCorrect": false}]},
+{"id": 139, "text": "Қажеттіліктер иерархиясы теориясының авторы:", "options": [{"id": "139-1", "text": "А. Маслоу", "isCorrect": true}, {"id": "139-2", "text": "К. Маркс", "isCorrect": false}, {"id": "139-3", "text": "П. Херцберг", "isCorrect": false}, {"id": "139-4", "text": "Ф. Мэйо", "isCorrect": false}, {"id": "139-5", "text": "Т. Парсонс", "isCorrect": false}]},
+{"id": 140, "text": "Фрейд бойынша тұлға құрылымы:", "options": [{"id": "140-1", "text": "Ид-эго-супер эго", "isCorrect": true}, {"id": "140-2", "text": "Мен-Сен-Ол", "isCorrect": false}, {"id": "140-3", "text": "Ид-супер эго", "isCorrect": false}, {"id": "140-4", "text": "Ол-Мен", "isCorrect": false}, {"id": "140-5", "text": "Біз-Олар", "isCorrect": false}]},
+{"id": 141, "text": "Әлеуметтендіру процесіне қатысатын адамдар, ұйымдар және топтар:", "options": [{"id": "141-1", "text": "Әлеуметтендірудің агенттері", "isCorrect": true}, {"id": "141-2", "text": "Әлеуметтендірудің объектілері", "isCorrect": false}, {"id": "141-3", "text": "Әлеуметтендірудің субъектілері", "isCorrect": false}, {"id": "141-4", "text": "Әлеуметтендірудің агрегаттары", "isCorrect": false}, {"id": "141-5", "text": "Әлеуметтендірудің қызметкерлері", "isCorrect": false}]},
+{"id": 142, "text": "Болон процесі дегеніміз?", "options": [{"id": "142-1", "text": "жоғары білімнің еуропалық бірегей кеңістігін жасау процесін айтады", "isCorrect": true}, {"id": "142-2", "text": "білімдері мен дағдылардың көлемі", "isCorrect": false}, {"id": "142-3", "text": "ішкі өсу мен кәсіби даму стратегиясы", "isCorrect": false}, {"id": "142-4", "text": "білім беретін оқытушылардың білімін жетілдіру процесі", "isCorrect": false}, {"id": "142-5", "text": "біртұтас әлеуметтік құбылыстар мен процестердің элементтері мен бөліктерінің іштей өзара орналасуын айтамыз.", "isCorrect": false}]},
+{"id": 143, "text": "Стратификация теориясында “Әлеуметтік мобильдік” түсінігін енгізген әлеуметтанушы:", "options": [{"id": "143-1", "text": "П.Сорокин", "isCorrect": true}, {"id": "143-2", "text": "М.Вебер", "isCorrect": false}, {"id": "143-3", "text": "О.Конт", "isCorrect": false}, {"id": "143-4", "text": "К.Маркс", "isCorrect": false}, {"id": "143-5", "text": "Г.Спенсер", "isCorrect": false}]},
+{"id": 144, "text": "Жаһандану дегеніміз не?", "options": [{"id": "144-1", "text": "Әлем елдерінің экономикалық, мәдени және саяси жақындасуы", "isCorrect": true}, {"id": "144-2", "text": "Жергілікті өндірістерді дамыту", "isCorrect": false}, {"id": "144-3", "text": "Мемлекетаралық қатынастардың қатынастардың әлсіреуі", "isCorrect": false}, {"id": "144-4", "text": "Ұлттық экономикаларды оқшаулау", "isCorrect": false}, {"id": "144-5", "text": "Тек технологиялық өзгерістер процесі", "isCorrect": false}]},
+{"id": 145, "text": "Білім берудің қай теориясы теңсіздікке назар аударады?", "options": [{"id": "145-1", "text": "Конфликтология", "isCorrect": true}, {"id": "145-2", "text": "Құрылымдық-функционалдық", "isCorrect": false}, {"id": "145-3", "text": "Символдық интеракционизм", "isCorrect": false}, {"id": "145-4", "text": "Гуманистік", "isCorrect": false}, {"id": "145-5", "text": "Рационалистік", "isCorrect": false}]},
+{"id": 146, "text": "Дүниежүзілік сауда ұйымы қашан жұмыс істей бастады?", "options": [{"id": "146-1", "text": "1995 жылы, 1 қаңтар", "isCorrect": true}, {"id": "146-2", "text": "1995 жылы, 27 ақпан", "isCorrect": false}, {"id": "146-3", "text": "1996 жылы, 4 желтоқсан", "isCorrect": false}, {"id": "146-4", "text": "2005 жылы, 16 желтоқсан", "isCorrect": false}, {"id": "146-5", "text": "1995 жылы, 2 қаңтар", "isCorrect": false}]},
+{"id": 147, "text": "“Білім – күш” деген сөзді кім айтты?", "options": [{"id": "147-1", "text": "Френсис Бэкон", "isCorrect": true}, {"id": "147-2", "text": "Платон", "isCorrect": false}, {"id": "147-3", "text": "Карл Маркс", "isCorrect": false}, {"id": "147-4", "text": "Иммануил Кант", "isCorrect": false}, {"id": "147-5", "text": "Т.Парсонс", "isCorrect": false}]},
+{"id": 148, "text": "Жаһанданудың білім беру саласындағы мүмкіндіктері қандай?", "options": [{"id": "148-1", "text": "Халықаралық тәрбиені енгізу", "isCorrect": true}, {"id": "148-2", "text": "Тек жергілікті білім беру жүйесінің нашарлауы", "isCorrect": false}, {"id": "148-3", "text": "Тек мәдениеттің жойылуы", "isCorrect": false}, {"id": "148-4", "text": "Оқушылардың шетелде оқу мүмкіндігінің шектелуі", "isCorrect": false}, {"id": "148-5", "text": "Оқушылардың тек өз елінің білім алуын қамтамасыз ету", "isCorrect": false}]},
+{"id": 149, "text": "Жаһандану терминін алғаш ғылымға енгізген ғалым кім?", "options": [{"id": "149-1", "text": "Тед Левитт", "isCorrect": true}, {"id": "149-2", "text": "Карл Маркс", "isCorrect": false}, {"id": "149-3", "text": "Питирим Сорокин", "isCorrect": false}, {"id": "149-4", "text": "Макс Вебер", "isCorrect": false}, {"id": "149-5", "text": "Иммануил Кант", "isCorrect": false}]},
+{"id": 150, "text": "Инклюзивті білім берудің басты мақсаты қандай?", "options": [{"id": "150-1", "text": "Ерекше қажеттіліктері бар балаларға мүмкіндік беру", "isCorrect": true}, {"id": "150-2", "text": "Білім беру жүйесін толық өзгерту", "isCorrect": false}, {"id": "150-3", "text": "Мектептерді біріктіру", "isCorrect": false}, {"id": "150-4", "text": "Теңсіздікті арттыру", "isCorrect": false}, {"id": "150-5", "text": "Тек академиялық білім беру", "isCorrect": false}]},
+{"id": 151, "text": "Әлеуметтену үдерісінде мектептің рөлі қандай?", "options": [{"id": "151-1", "text": "Қоғамның нормалары мен мәдениетін үйрету", "isCorrect": true}, {"id": "151-2", "text": "Тек академиялық білім беру", "isCorrect": false}, {"id": "151-3", "text": "Балаларды жұмысшы маманындығына дайындау", "isCorrect": false}, {"id": "151-4", "text": "Ғылым мен техниканы дамыту", "isCorrect": false}, {"id": "151-5", "text": "Жоғар табыс табуға жол ашу", "isCorrect": false}]},
+{"id": 152, "text": "“Білім – күші” деген идеяның негізгі сипаттамасы қандай?", "options": [{"id": "152-1", "text": "Білім адамның мүмкіндіктерін арттырады", "isCorrect": true}, {"id": "152-2", "text": "Білім арқылы әлеуметтік теңсіздікті жою", "isCorrect": false}, {"id": "152-3", "text": "Ғылым мен техниканы дамыту", "isCorrect": false}, {"id": "152-4", "text": "Тек академиялық білім беру", "isCorrect": false}, {"id": "152-5", "text": "Саяси жүйелерді тұрақтандыру", "isCorrect": false}]},
+{"id": 153, "text": "Пригматизмнің мәні неде?", "options": [{"id": "153-1", "text": "Нақты нәтижеге жетуге бағытталу", "isCorrect": true}, {"id": "153-2", "text": "Ұзақ мерзімді болашаққа бағытталған болжамдар", "isCorrect": false}, {"id": "153-3", "text": "Тек теориялық зерттеулер", "isCorrect": false}, {"id": "153-4", "text": "Әлеуметтік жауапкершілікке көңіл бөлу", "isCorrect": false}, {"id": "153-5", "text": "Экономикалық тәуекелдерден қашу", "isCorrect": false}]},
+{"id": 154, "text": "Қазіргі білім беру жүйесінде мектептің негізгі қызметк қандай?", "options": [{"id": "154-1", "text": "Тәрбиелеу және оқыту", "isCorrect": true}, {"id": "154-2", "text": "Оқушыларды жұмысқа орналастыру", "isCorrect": false}, {"id": "154-3", "text": "Экономикалық даму", "isCorrect": false}, {"id": "154-4", "text": "Саяси реформаларды жүзеге асыру", "isCorrect": false}, {"id": "154-5", "text": "Қаржылық қолдау көрсету", "isCorrect": false}]},
+{"id": 155, "text": "«Қоғамның шиеленістік моделі» теориясының авторы:", "options": [{"id": "155-1", "text": "Р. Дарендорф", "isCorrect": true}, {"id": "155-2", "text": "Г.Спенсер", "isCorrect": false}, {"id": "155-3", "text": "М.Вебер", "isCorrect": false}, {"id": "155-4", "text": "Т.Парсонс", "isCorrect": false}, {"id": "155-5", "text": "Ч.Кули", "isCorrect": false}]},
+{"id": 156, "text": "Діннің қоғамға ықпалының бәсеңдеуі:", "options": [{"id": "156-1", "text": "Секуляризация", "isCorrect": true}, {"id": "156-2", "text": "Стратификация", "isCorrect": false}, {"id": "156-3", "text": "Идентификация", "isCorrect": false}, {"id": "156-4", "text": "Гуманизация", "isCorrect": false}, {"id": "156-5", "text": "Верификация", "isCorrect": false}]},
+{"id": 157, "text": "Алғашқы социологиялық ақпарат көзі болып табылатын адам:", "options": [{"id": "157-1", "text": "Респондент", "isCorrect": true}, {"id": "157-2", "text": "Актор", "isCorrect": false}, {"id": "157-3", "text": "Субъект", "isCorrect": false}, {"id": "157-4", "text": "Диктор", "isCorrect": false}, {"id": "157-5", "text": "Конфликтоген", "isCorrect": false}]},
+{"id": 158, "text": "Адамдарды жынысына, жасына және т.б. белгілеріне байланысты топтастыру:", "options": [{"id": "158-1", "text": "әлеуметтік-демографиялық", "isCorrect": true}, {"id": "158-2", "text": "әлеуметтік экономикалық", "isCorrect": false}, {"id": "158-3", "text": "саяси", "isCorrect": false}, {"id": "158-4", "text": "діни", "isCorrect": false}, {"id": "158-5", "text": "этносаяси", "isCorrect": false}]},
+{"id": 159, "text": "«Жаңа Қазақстан» тұжырымдамасының негізгі мақсаты қандай?", "options": [{"id": "159-1", "text": "Әділетті қоғам мен тиімді мемлекет қалыптастыру", "isCorrect": true}, {"id": "159-2", "text": "Бірпартиялық саяси жүйе орнату", "isCorrect": false}, {"id": "159-3", "text": "Азаматтардың саяси белсенділігін шектеу", "isCorrect": false}, {"id": "159-4", "text": "Мемлекеттік басқаруды толық орталықтандыру", "isCorrect": false}, {"id": "159-5", "text": "Халықаралық байланыстарды қысқарту", "isCorrect": false}]},
+{"id": 160, "text": "«Жаңа Қазақстан» идеясында қандай мемлекеттік басқару үлгісі ұсынылған?", "options": [{"id": "160-1", "text": "«Күшті Президент – ықпалды Парламент – есеп беретін Үкімет»", "isCorrect": true}, {"id": "160-2", "text": "«Күшті Үкімет – әлсіз Парламент»", "isCorrect": false}, {"id": "160-3", "text": "«Бір партия – бір идеология»", "isCorrect": false}, {"id": "160-4", "text": "«Әлсіз мемлекет – күшті экономика»", "isCorrect": false}, {"id": "160-5", "text": "«Барлық билік – жергілікті әкімдіктерге»", "isCorrect": false}]},
+{"id": 161, "text": "«Жаңа Қазақстан» жағдайындағы саяси жаңғырудың маңызды бағыты қандай?", "options": [{"id": "161-1", "text": "Демократиялық институттарды дамыту", "isCorrect": true}, {"id": "161-2", "text": "Сайлау өткізуді тоқтату", "isCorrect": false}, {"id": "161-3", "text": "Азаматтардың саяси қатысуын шектеу", "isCorrect": false}, {"id": "161-4", "text": "Саяси партиялардың қызметін тоқтату", "isCorrect": false}, {"id": "161-5", "text": "Жергілікті басқару органдарын жою", "isCorrect": false}]},
+{"id": 162, "text": "Конституциялық сотқа тікелей өтініш бере алатын субъектіні көрсетіңіз.", "options": [{"id": "162-1", "text": "Қазақстан Республикасының азаматтары", "isCorrect": true}, {"id": "162-2", "text": "Тек Президент", "isCorrect": false}, {"id": "162-3", "text": "Тек Парламент депутаттары", "isCorrect": false}, {"id": "162-4", "text": "Тек министрлер", "isCorrect": false}, {"id": "162-5", "text": "Тек саяси партиялардың басшылары", "isCorrect": false}]},
+{"id": 163, "text": "Қазақстан Республикасының Президенті қанша мерзімге сайланады?", "options": [{"id": "163-1", "text": "Жеті жылға бір рет", "isCorrect": true}, {"id": "163-2", "text": "Төрт жылға екі рет", "isCorrect": false}, {"id": "163-3", "text": "Бес жылға екі рет", "isCorrect": false}, {"id": "163-4", "text": "Алты жылға үш рет", "isCorrect": false}, {"id": "163-5", "text": "Өмір бойына", "isCorrect": false}]},
+{"id": 164, "text": "Қазақстан Президентінің өкілеттігін жүзеге асыру кезеңінде саяси партияға мүшелігі қандай болуы керек?", "options": [{"id": "164-1", "text": "Саяси партияға мүшелігін тоқтатуы керек", "isCorrect": true}, {"id": "164-2", "text": "Міндетті түрде партия мүшесі болуы керек", "isCorrect": false}, {"id": "164-3", "text": "Билеуші партияны басқаруы керек", "isCorrect": false}, {"id": "164-4", "text": "Жаңа саяси партия құруы керек", "isCorrect": false}, {"id": "164-5", "text": "Партия мүшелігін Парламент анықтауы керек", "isCorrect": false}]},
+{"id": 165, "text": "Қазақстан Парламентінің рөлін күшейту нені білдіреді?", "options": [{"id": "165-1", "text": "Оның заң шығару және бақылау қызметінің ықпалын арттыруды", "isCorrect": true}, {"id": "165-2", "text": "Үкіметтің қызметін толық тоқтатуды", "isCorrect": false}, {"id": "165-3", "text": "Сот билігін Парламентке беруді", "isCorrect": false}, {"id": "165-4", "text": "Жергілікті әкімдіктерді таратуды", "isCorrect": false}, {"id": "165-5", "text": "Президент институтын жоюды", "isCorrect": false}]},
+{"id": 166, "text": "Саяси партияларды тіркеу талаптарын жеңілдетудің мақсаты қандай?", "options": [{"id": "166-1", "text": "Саяси бәсекелестікті дамыту", "isCorrect": true}, {"id": "166-2", "text": "Партиялардың санын азайту", "isCorrect": false}, {"id": "166-3", "text": "Сайлау өткізуді тоқтату", "isCorrect": false}, {"id": "166-4", "text": "Бірпартиялық жүйе қалыптастыру", "isCorrect": false}, {"id": "166-5", "text": "Азаматтардың саяси белсенділігін шектеу", "isCorrect": false}]},
+{"id": 167, "text": "Жергілікті өзін-өзі басқаруды дамытудың негізгі мақсаты қандай?", "options": [{"id": "167-1", "text": "Азаматтардың жергілікті мәселелерді шешуге қатысуын арттыру", "isCorrect": true}, {"id": "167-2", "text": "Барлық шешімді орталық билікке беру", "isCorrect": false}, {"id": "167-3", "text": "Мәслихаттардың қызметін тоқтату", "isCorrect": false}, {"id": "167-4", "text": "Жергілікті сайлауды жою", "isCorrect": false}, {"id": "167-5", "text": "Әкімдіктерді тарату", "isCorrect": false}]},
+{"id": 168, "text": "Мәслихат дегеніміз не?", "options": [{"id": "168-1", "text": "Жергілікті өкілді орган", "isCorrect": true}, {"id": "168-2", "text": "Орталық атқарушы орган", "isCorrect": false}, {"id": "168-3", "text": "Сот билігінің органы", "isCorrect": false}, {"id": "168-4", "text": "Құқық қорғау мекемесі", "isCorrect": false}, {"id": "168-5", "text": "Халықаралық ұйымның өкілдігі", "isCorrect": false}]},
+{"id": 169, "text": "Ауыл әкімдерін тікелей сайлау қандай қағиданы нығайтады?", "options": [{"id": "169-1", "text": "Азаматтардың жергілікті басқаруға қатысуын", "isCorrect": true}, {"id": "169-2", "text": "Биліктің толық орталықтандырылуын", "isCorrect": false}, {"id": "169-3", "text": "Саяси монополияны", "isCorrect": false}, {"id": "169-4", "text": "Бірпартиялық басқаруды", "isCorrect": false}, {"id": "169-5", "text": "Сот билігінің үстемдігін", "isCorrect": false}]},
+{"id": 170, "text": "Азаматтық қоғам институттарына нелер жатады?", "options": [{"id": "170-1", "text": "Үкіметтік емес ұйымдар, кәсіподақтар және бұқаралық ақпарат құралдары", "isCorrect": true}, {"id": "170-2", "text": "Үкімет пен министрліктер", "isCorrect": false}, {"id": "170-3", "text": "Соттар мен прокуратура", "isCorrect": false}, {"id": "170-4", "text": "Әкімдіктер мен басқармалар", "isCorrect": false}, {"id": "170-5", "text": "Құқық қорғау органдары", "isCorrect": false}]},
+{"id": 171, "text": "Қоғамдық бақылаудың негізгі мақсаты қандай?", "options": [{"id": "171-1", "text": "Мемлекеттік органдар қызметінің ашықтығы мен есептілігін қамтамасыз ету", "isCorrect": true}, {"id": "171-2", "text": "Азаматтардың ақпарат алуын шектеу", "isCorrect": false}, {"id": "171-3", "text": "Сайлау өткізуден бас тарту", "isCorrect": false}, {"id": "171-4", "text": "Мемлекеттік органдарды қоғамнан оқшаулау", "isCorrect": false}, {"id": "171-5", "text": "Саяси партиялардың қызметін тоқтату", "isCorrect": false}]},
+{"id": 172, "text": "«Халық үніне құлақ асатын мемлекет» қағидасы нені білдіреді?", "options": [{"id": "172-1", "text": "Мемлекеттің азаматтардың ұсыныстары мен талаптарына жауап беруін", "isCorrect": true}, {"id": "172-2", "text": "Мемлекеттік шешімдердің құпия қабылдануын", "isCorrect": false}, {"id": "172-3", "text": "Азаматтардың саяси белсенділігін шектеуді", "isCorrect": false}, {"id": "172-4", "text": "Қоғамдық ұйымдардың қызметін тоқтатуды", "isCorrect": false}, {"id": "172-5", "text": "Халықтың пікірін ескермеуді", "isCorrect": false}]},
+{"id": 173, "text": "Әділетті мемлекет қалыптастырудың маңызды шарты қандай?", "options": [{"id": "173-1", "text": "Заң үстемдігі", "isCorrect": true}, {"id": "173-2", "text": "Бір адамның шексіз билігі", "isCorrect": false}, {"id": "173-3", "text": "Саяси бәсекелестіктің болмауы", "isCorrect": false}, {"id": "173-4", "text": "Ақпараттың жабық болуы", "isCorrect": false}, {"id": "173-5", "text": "Азаматтардың құқықтарын шектеу", "isCorrect": false}]},
+{"id": 174, "text": "Заң үстемдігі қағидасы нені білдіреді?", "options": [{"id": "174-1", "text": "Барлық азаматтар мен мемлекеттік органдардың заңға бағынуын", "isCorrect": true}, {"id": "174-2", "text": "Заңның тек қарапайым азаматтарға қолданылуын", "isCorrect": false}, {"id": "174-3", "text": "Мемлекеттік қызметшілердің заңнан жоғары тұруын", "isCorrect": false}, {"id": "174-4", "text": "Заң талаптарын орындаудың ерікті болуын", "isCorrect": false}, {"id": "174-5", "text": "Заңдардың тек сайлау кезінде қолданылуын", "isCorrect": false}]},
+{"id": 175, "text": "Саяси плюрализм дегеніміз не?", "options": [{"id": "175-1", "text": "Әртүрлі саяси көзқарастар мен пікірлердің қатар өмір сүруі", "isCorrect": true}, {"id": "175-2", "text": "Бір ғана идеологияның үстемдігі", "isCorrect": false}, {"id": "175-3", "text": "Саяси партиялардың қызметіне тыйым салу", "isCorrect": false}, {"id": "175-4", "text": "Азаматтардың сайлауға қатыспауы", "isCorrect": false}, {"id": "175-5", "text": "Мемлекеттік идеологияның міндетті болуы", "isCorrect": false}]},
+{"id": 176, "text": "Демократиялық мемлекеттің негізгі белгісі қандай?", "options": [{"id": "176-1", "text": "Мемлекеттік биліктің халықтың еркіне негізделуі", "isCorrect": true}, {"id": "176-2", "text": "Саяси оппозицияның болмауы", "isCorrect": false}, {"id": "176-3", "text": "Сайлаудың өткізілмеуі", "isCorrect": false}, {"id": "176-4", "text": "Азаматтық құқықтардың шектелуі", "isCorrect": false}, {"id": "176-5", "text": "Бірпартиялық жүйенің үстемдігі", "isCorrect": false}]},
+{"id": 177, "text": "«Жаңа Қазақстан» жағдайында азаматтың рөлі қандай?", "options": [{"id": "177-1", "text": "Қоғамдық және саяси өмірге белсенді қатысу", "isCorrect": true}, {"id": "177-2", "text": "Саяси үдерістерден тыс қалу", "isCorrect": false}, {"id": "177-3", "text": "Тек мемлекеттік шешімдерді орындау", "isCorrect": false}, {"id": "177-4", "text": "Өз пікірін білдірмеу", "isCorrect": false}, {"id": "177-5", "text": "Сайлауға қатысудан бас тарту", "isCorrect": false}]}
+];
+</script>
+<script>
+(() => {
+"use strict";
+const TITLE = "ӘЛЕУМЕТТАНУ — QUIZ", BLOCK = 50, KEY = "aleumettanu_quiz_";
+const BY_ID = new Map(QUESTIONS.map(q => [q.id, q]));
+
+const TEXT = {
+  kk: {
+    sub: "{n} сұрақ · жауап нұсқалары әр жолы араласады", random: "{b} кездейсоқ сұрақ",
+    resume: "Жалғастыру ({i} / {n})", instant: "Жауапты бірден көрсету",
+    instantSub: "Өшірсеңіз, нәтиже тест соңында ғана шығады",
+    mix: "Сұрақтардың ретін араластыру", mixSub: "Блоктар мен барлық сұрақтар үшін",
+    blocks: "Сұрақтар блоктары", count: "{n} сұрақ", all: "Барлық сұрақтар ({n})",
+    prev: "Алдыңғы", next: "Келесі", skip: "Өткізіп жіберу", finish: "Аяқтау", finishNow: "Тестті аяқтау", quit: "Шығу",
+    askNew: "Аяқталмаған тест өшіріледі. Жаңасын бастайсыз ба?",
+    askFinish: "Жауап берілмеген сұрақтар: {n}. Тестті аяқтайсыз ба?",
+    result: "Нәтиже", rightWord: "дұрыс жауап", tally: "Дұрыс: {a} · Қате: {b} · Жауапсыз: {c}",
+    mistakes: "Қателермен жұмыс", yours: "Сіздің жауабыңыз", right: "Дұрыс жауап", none: "Жауап берілмеген",
+    perfect: "Керемет! Бірде-бір қате жоқ.", showAll: "Барлық дұрыс жауаптарды көру", hideAll: "Тек қателерді көру",
+    allAnswers: "Барлық дұрыс жауаптар", again: "Қайта бастау", home: "Басты бет", okLbl: "Дұрыс", badLbl: "Қате"
+  },
+  ru: {
+    sub: "{n} вопросов · варианты ответов каждый раз перемешиваются", random: "{b} случайных вопросов",
+    resume: "Продолжить ({i} / {n})", instant: "Показывать ответ сразу",
+    instantSub: "Если выключить, результат будет только в конце теста",
+    mix: "Перемешивать порядок вопросов", mixSub: "Для блоков и всех вопросов",
+    blocks: "Блоки вопросов", count: "{n} вопр.", all: "Все вопросы ({n})",
+    prev: "Назад", next: "Далее", skip: "Пропустить", finish: "Завершить", finishNow: "Завершить тест", quit: "Выйти",
+    askNew: "Незавершённый тест будет удалён. Начать новый?",
+    askFinish: "Вопросов без ответа: {n}. Завершить тест?",
+    result: "Результат", rightWord: "правильных ответов", tally: "Верно: {a} · Неверно: {b} · Без ответа: {c}",
+    mistakes: "Работа над ошибками", yours: "Ваш ответ", right: "Правильный ответ", none: "Ответ не выбран",
+    perfect: "Отлично! Ни одной ошибки.", showAll: "Показать все правильные ответы", hideAll: "Показать только ошибки",
+    allAnswers: "Все правильные ответы", again: "Начать заново", home: "На главную", okLbl: "Верно", badLbl: "Неверно"
+  }
+};
+
+/* ---------- LocalStorage ---------- */
+const store = {
+  get(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } },
+  set(k, v) { try { v === null ? localStorage.removeItem(KEY + k) : localStorage.setItem(KEY + k, v); } catch (e) {} }
+};
+let lang = store.get("lang") === "ru" ? "ru" : "kk";
+let instant = store.get("instant") !== "0";
+let mix = store.get("mix") === "1";
+// run: {screen, instant, reshuffle, pos, items:[{id, opts:[нұсқа id], picked: нұсқа id | null}]}
+let run = loadRun();
+
+function loadRun() {
+  try {
+    const r = JSON.parse(store.get("run"));
+    const ok = r && ["home", "quiz", "result"].includes(r.screen) && r.items.length > 0 && r.pos >= 0 && r.pos < r.items.length &&
+      r.items.every(it => {
+        const q = BY_ID.get(it.id), ids = q && q.options.map(o => o.id);
+        return q && it.opts.length === ids.length && ids.every(x => it.opts.includes(x)) && (it.picked === null || ids.includes(it.picked));
+      });
+    return ok ? r : null;
+  } catch (e) { return null; }
+}
+const save = () => store.set("run", run ? JSON.stringify(run) : null);
+
+/* ---------- Көмекші функциялар ---------- */
+const app = document.getElementById("app"), dock = document.getElementById("dock"), dockin = document.getElementById("dockin");
+const t = (k, v = {}) => TEXT[lang][k].replace(/\{(\w)\}/g, (_, x) => v[x]);
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+function btn(cls, text, onclick) {
+  const b = el("button", "btn " + cls, text);
+  b.type = "button"; b.onclick = onclick;
+  return b;
+}
+function shuffle(list) {                       // Фишер — Йейтс
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function setDock(...buttons) {
+  dockin.replaceChildren(...buttons);
+  dock.classList.toggle("hidden", !buttons.length);
+}
+const option = (it, oid) => BY_ID.get(it.id).options.find(o => o.id === oid);
+const correct = it => BY_ID.get(it.id).options.find(o => o.isCorrect);
+const isRight = it => it.picked !== null && option(it, it.picked).isCorrect;
+
+function langSwitch() {
+  const w = el("div", "lang"); w.setAttribute("role", "group"); w.setAttribute("aria-label", "Тіл / Язык");
+  for (const [l, name] of [["kk", "ҚАЗ"], ["ru", "РУС"]]) {
+    const b = el("button", "", name);
+    b.type = "button"; b.setAttribute("aria-pressed", String(lang === l));
+    b.onclick = () => { lang = l; store.set("lang", l); render(true); };
+    w.append(b);
+  }
+  return w;
+}
+function toggle(name, note, value, onchange) {
+  const w = el("label", "switch"), cb = el("input"), tx = el("div");
+  cb.type = "checkbox"; cb.checked = value; cb.onchange = () => onchange(cb.checked);
+  tx.append(name, el("small", "", note)); w.append(cb, tx);
+  return w;
+}
+
+/* ---------- Экрандар ---------- */
+function render(keepScroll) {
+  const y = window.scrollY;
+  document.documentElement.lang = lang;
+  const s = run ? run.screen : "home";
+  s === "quiz" ? question() : s === "result" ? result() : home();
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+function show(screen) { if (run) { run.screen = screen; save(); } render(); }
+
+function home() {
+  setDock();
+  const n = QUESTIONS.length, ids = QUESTIONS.map(q => q.id);
+  const top = el("div", "top"), side = el("div", "side"); side.append(langSwitch()); top.append(side);
+  app.replaceChildren(top, el("h1", "", TITLE), el("p", "muted", t("sub", {n})));
+
+  const open = run && !run.done;
+  if (open) { const r = btn("primary", t("resume", {i: run.pos + 1, n: run.items.length}), () => show("quiz")); r.style.marginTop = "20px"; app.append(r); }
+  const rnd = btn(open ? "" : "primary", t("random", {b: Math.min(BLOCK, n)}), () => start(shuffle(ids).slice(0, BLOCK), true));
+  rnd.style.marginTop = open ? "10px" : "20px"; app.append(rnd);
+
+  app.append(
+    toggle(t("instant"), t("instantSub"), instant, v => { instant = v; store.set("instant", v ? "1" : "0"); }),
+    toggle(t("mix"), t("mixSub"), mix, v => { mix = v; store.set("mix", v ? "1" : "0"); }),
+    el("h2", "", t("blocks")));
+  const grid = el("div", "grid");
+  for (let s = 0; s < n; s += BLOCK) {
+    const part = ids.slice(s, s + BLOCK), b = btn("", `${s + 1}–${s + part.length}`, () => start(part, mix));
+    b.append(el("span", "", t("count", {n: part.length}))); grid.append(b);
+  }
+  app.append(grid, btn("ghost gap", t("all", {n}), () => start(ids, mix)));
+}
+
+function start(ids, reshuffle) {
+  if (run && !run.done && run.items.some(it => it.picked !== null) && !confirm(t("askNew"))) return;
+  run = {
+    screen: "quiz", done: false, instant, reshuffle, pos: 0,
+    items: (reshuffle ? shuffle(ids) : ids).map(id => ({id, opts: shuffle(BY_ID.get(id).options.map(o => o.id)), picked: null}))
+  };
+  save(); render();
+}
+
+function question() {
+  const it = run.items[run.pos], n = run.items.length, last = run.pos === n - 1;
+  const locked = run.instant && it.picked !== null;
+  const top = el("div", "top"), side = el("div", "side");
+  side.append(langSwitch(), btn("small ghost", t("quit"), () => show("home")));
+  top.append(el("strong", "", `${run.pos + 1} / ${n}`), side);
+
+  const oldFill = app.querySelector(".bar i"), bar = el("div", "bar"), fill = el("i");
+  bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuemin", 0); bar.setAttribute("aria-valuemax", n); bar.setAttribute("aria-valuenow", run.pos + 1);
+  fill.style.width = oldFill ? oldFill.style.width : run.pos / n * 100 + "%"; bar.append(fill);
+
+  const card = el("div", "card"), text = el("div", "qtext", BY_ID.get(it.id).text), opts = el("div", "opts");
+  text.tabIndex = -1; opts.setAttribute("role", "group");
+  it.opts.forEach((oid, i) => {
+    const o = option(it, oid), b = el("button", "opt"), m = el("span", "m");
+    b.type = "button"; b.append(el("span", "k", "ABCDEFGH"[i]), el("span", "t", o.text), m);
+    if (locked) {
+      b.disabled = true;
+      const mark = o.isCorrect ? ["ok", "✓", "okLbl"] : oid === it.picked ? ["bad", "✕", "badLbl"] : null;
+      if (mark) { b.classList.add(mark[0]); m.textContent = mark[1]; b.setAttribute("aria-label", t(mark[2]) + ": " + o.text); }
+    } else if (oid === it.picked) b.setAttribute("aria-pressed", "true");
+    b.onclick = () => { it.picked = oid; save(); render(true); };
+    opts.append(b);
+  });
+  card.append(text, opts);
+  app.replaceChildren(top, bar, card);
+  if (!last) app.append(btn("ghost gap", t("finishNow"), finish));
+  fill.offsetWidth; fill.style.width = run.pos / n * 100 + "%";
+
+  const prev = btn("", t("prev"), () => move(-1)); prev.disabled = run.pos === 0;
+  // Жауап берілмесе, «Келесі» орнына сұрақты өткізіп жіберу батырмасы тұрады
+  const next = last ? btn("primary", t("finish"), finish) : it.picked === null ? btn("", t("skip"), () => move(1)) : btn("primary", t("next"), () => move(1));
+  setDock(prev, next);
+}
+function move(d) {
+  const p = run.pos + d;
+  if (p < 0 || p >= run.items.length) return;
+  run.pos = p; save(); render();
+  app.querySelector(".qtext").focus({preventScroll: true});
+}
+function finish() {
+  const n = run.items.filter(it => it.picked === null).length;
+  if (n && !confirm(t("askFinish", {n}))) return;
+  run.done = true; showAll = false; show("result");
+}
+
+let showAll = false;
+function result() {
+  const n = run.items.length, good = run.items.filter(isRight).length, none = run.items.filter(it => it.picked === null).length;
+  const wrong = run.items.filter(it => !isRight(it));
+  // 176/177 сияқты нәтиже 100% болып дөңгелектенбейді
+  const pct = good < n ? Math.min(99, Math.round(good / n * 100)) : 100;
+  const top = el("div", "top"), side = el("div", "side"); side.append(langSwitch()); top.append(el("h1", "", t("result")), side);
+  const card = el("div", "card");
+  card.append(el("div", "score", `${good} / ${n}`), el("div", "pct", `${pct}% · ${t("rightWord")}`),
+    el("div", "muted", t("tally", {a: good, b: n - good - none, c: none})));
+  app.replaceChildren(top, card);
+
+  const rev = el("div", "rev"), list = showAll ? run.items : wrong;
+  if (good < n) card.after(btn("ghost gap", t(showAll ? "hideAll" : "showAll"), () => { showAll = !showAll; render(true); }));
+  else if (!showAll) { rev.append(el("h2", "", t("perfect"))); card.after(btn("ghost gap", t("showAll"), () => { showAll = true; render(true); })); }
+  if (list.length) rev.append(el("h2", "", `${t(showAll ? "allAnswers" : "mistakes")} (${list.length})`));
+  for (const it of list) {
+    const c = el("div", "card");
+    c.append(el("div", "qtext", BY_ID.get(it.id).text));
+    if (!isRight(it)) c.append(el("div", "lbl b", "✕ " + t("yours")), el("div", "ans", it.picked === null ? t("none") : option(it, it.picked).text));
+    c.append(el("div", "lbl g", "✓ " + t("right")), el("div", "ans", correct(it).text));
+    rev.append(c);
+  }
+  app.append(rev);
+  setDock(btn("", t("home"), () => show("home")), btn("primary", t("again"), () => start(run.items.map(it => it.id), run.reshuffle)));
+}
+
+/* ---------- Пернетақта: 1–5, ← → ---------- */
+document.addEventListener("keydown", e => {
+  if (!run || run.screen !== "quiz" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "ArrowRight") move(1);
+  else if (e.key === "ArrowLeft") move(-1);
+  else if (/^[1-9]$/.test(e.key)) { const b = app.querySelectorAll(".opt")[e.key - 1]; if (b) b.click(); }
+});
+
+render();
+})();
+</script>
+</body>
+</html>
